@@ -15,12 +15,12 @@ export default async function Boutique() {
   const { produits, infos } = await getDonneesSalon();
   const visibles = produits.filter((p) => p.visible);
   return (
-    <Section id="boutique" {...textesBoutique}>
+    <Section id="boutique" {...textesBoutique} principal>
       {visibles.length === 0 ? (
         <p className="text-encre-douce">Les produits arrivent bientôt. Demandez sur WhatsApp ce qui est disponible.</p>
       ) : (
         <ul className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
-          {visibles.map((p) => <li key={p.id}><CarteProduit produit={p} whatsapp={infos.whatsapp} /></li>)}
+          {visibles.map((p) => <li key={p.id}><CarteProduit produit={p} whatsapp={infos.whatsapp} niveau="h2" /></li>)}
         </ul>
       )}
     </Section>

@@ -4,6 +4,7 @@ import { lienWhatsApp, messageBonjour } from "@/lib/whatsapp";
 /** Bouton WhatsApp toujours visible en bas à droite (repris de Zenab Glass). */
 export function WhatsAppFlottant({ whatsapp }: { whatsapp: string }) {
   return (
+    <aside aria-label="Contact rapide">
     <a
       href={lienWhatsApp(whatsapp, messageBonjour)}
       target="_blank"
@@ -13,5 +14,6 @@ export function WhatsAppFlottant({ whatsapp }: { whatsapp: string }) {
     >
       <WhatsAppIcon className="size-7" />
     </a>
+    </aside>
   );
 }

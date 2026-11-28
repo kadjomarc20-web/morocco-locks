@@ -1,7 +1,9 @@
 "use client";
 
-import { useRef, useSyncExternalStore, type MouseEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { abonnerTheme, basculerTheme, themeActuel } from "@/lib/theme";
+
+const CLE_INDICE = "ml-perle-vue";
 
 /**
  * Le bouton du mode sombre, façon « cordon de lampe » : une petite cordelette tressée
@@ -14,8 +16,25 @@ export function PerleTheme() {
   const perle = useRef<HTMLSpanElement>(null);
   const corde = useRef<HTMLSpanElement>(null);
   const sombre = theme === "dark";
+  // Indice « Tirez-moi » : une seule fois par navigateur, après l'écran de chargement
+  const [indice, setIndice] = useState(false);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(CLE_INDICE)) return;
+      localStorage.setItem(CLE_INDICE, "1");
+    } catch {
+      return;
+    }
+    const montrer = setTimeout(() => setIndice(true), 2200);
+    const cacher = setTimeout(() => setIndice(false), 7200);
+    return () => {
+      clearTimeout(montrer);
+      clearTimeout(cacher);
+    };
+  }, []);
 
   function tirer(e: MouseEvent<HTMLButtonElement>) {
+    setIndice(false);
     const clavier = e.detail === 0; // Entrée / Espace : pas d'animation (changement immédiat)
     const r = perle.current?.getBoundingClientRect();
     const x = r ? r.left + r.width / 2 : innerWidth - 40;
@@ -29,18 +48,26 @@ export function PerleTheme() {
   }
 
   return (
+    <span className="relative flex h-14 shrink-0 self-start">
     <button
       type="button"
       onClick={tirer}
       aria-pressed={theme === null ? undefined : sombre}
       aria-label="Mode sombre"
       title={sombre ? "Tirer la perle pour rallumer" : "Tirer la perle pour passer en mode sombre"}
-      className="perle-bouton relative h-14 w-9 shrink-0 cursor-pointer self-start"
+      className="perle-bouton relative h-14 w-9 cursor-pointer"
     >
       <span ref={corde} aria-hidden className="perle-corde" onAnimationEnd={(e) => e.currentTarget.classList.remove("perle-tiree")}>
         <span className="perle-fil" />
         <span ref={perle} className={`perle ${sombre ? "perle-or" : ""}`} />
       </span>
     </button>
+    {/* Hors du bouton : le nom du bouton reste « Mode sombre » pour les lecteurs d'écran */}
+    {indice && (
+      <span aria-hidden className="perle-indice">
+        {sombre ? "Tirez-moi pour rallumer" : "Tirez-moi pour la nuit"}
+      </span>
+    )}
+    </span>
   );
 }

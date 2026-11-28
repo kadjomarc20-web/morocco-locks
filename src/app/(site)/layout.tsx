@@ -1,5 +1,5 @@
 import { getDonneesSalon } from "@/lib/donnees";
-import { MotionProvider } from "@/components/motion/MotionProvider";
+import { ObservateurApparitions } from "@/components/motion/ObservateurApparitions";
 import { EcranChargement } from "@/components/motion/EcranChargement";
 import { AnnonceBanner } from "@/components/layout/AnnonceBanner";
 import { Navbar } from "@/components/layout/Navbar";
@@ -10,7 +10,7 @@ import { WhatsAppFlottant } from "@/components/layout/WhatsAppFlottant";
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const { infos } = await getDonneesSalon();
   return (
-    <MotionProvider>
+    <>
       <EcranChargement />
       <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sur-accent">
         Aller au contenu
@@ -20,6 +20,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main id="contenu">{children}</main>
       <Footer infos={infos} />
       <WhatsAppFlottant whatsapp={infos.whatsapp} />
-    </MotionProvider>
+      <ObservateurApparitions />
+    </>
   );
 }

@@ -5,7 +5,9 @@ import type { Produit } from "@/types/salon";
 import { Badge } from "@/components/ui/Badge";
 
 /** Un produit de la boutique : photo, nom, prix, disponibilité, demande WhatsApp. */
-export function CarteProduit({ produit, whatsapp }: { produit: Produit; whatsapp: string }) {
+/** `niveau` : h3 sous une section de l'accueil, h2 sur la page /boutique (ordre des titres). */
+export function CarteProduit({ produit, whatsapp, niveau = "h3" }: { produit: Produit; whatsapp: string; niveau?: "h2" | "h3" }) {
+  const Titre = niveau;
   return (
     <article className="ombre-douce flex flex-col overflow-hidden rounded-[1.5rem] bg-fond-carte">
       <div className="relative aspect-square bg-fond-rose">
@@ -15,7 +17,7 @@ export function CarteProduit({ produit, whatsapp }: { produit: Produit; whatsapp
         {!produit.en_stock && <Badge className="absolute top-3 left-3">Bientôt de retour</Badge>}
       </div>
       <div className="flex flex-1 flex-col p-4">
-        <h3 className="font-semibold">{produit.nom}</h3>
+        <Titre className="font-semibold">{produit.nom}</Titre>
         {produit.description && <p className="mt-1 text-sm text-encre-douce">{produit.description}</p>}
         <div className="mt-auto flex items-center justify-between gap-2 pt-4">
           <p className="font-bold text-accent">{formatPrix(produit.prix)}</p>

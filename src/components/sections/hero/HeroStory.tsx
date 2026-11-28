@@ -56,7 +56,7 @@ export function HeroStory({ chapitres, entete, actions }: { chapitres: ChapitreH
           <div aria-hidden className="story-frame relative overflow-hidden rounded-[2rem] bg-fond-rose lg:order-2 lg:col-span-6 lg:col-start-7">
             {chapitres.map((c, i) => (
               <div key={c.id} ref={(el) => { images.current[i] = el; }} className="story-img absolute inset-0 will-change-transform">
-                <Image src={c.image.src} alt="" fill priority={i === 0} sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+                <Image src={c.image.src} alt="" fill loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
               </div>
             ))}
             <span className="pointer-events-none absolute inset-3 rounded-[1.6rem] border border-white/40" />

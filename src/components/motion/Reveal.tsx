@@ -1,19 +1,15 @@
-"use client";
+import type { CSSProperties, ReactNode } from "react";
 
-import { motion } from "motion/react";
-import type { ReactNode } from "react";
-
-/** Fait apparaître son contenu en glissant doucement vers le haut quand il entre à l'écran. */
+/**
+ * Fait apparaître son contenu en glissant vers le haut quand il entre à l'écran.
+ * Sans bibliothèque : un attribut data-reveal + CSS (globals.css → « APPARITIONS »),
+ * activé par ObservateurApparitions. Sans JavaScript, le contenu est simplement visible.
+ * `delai` en millisecondes (cascade de cartes).
+ */
 export function Reveal({ children, delai = 0, className }: { children: ReactNode; delai?: number; className?: string }) {
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay: delai, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div data-reveal className={className} style={delai ? ({ "--d": `${delai}ms` } as CSSProperties) : undefined}>
       {children}
-    </motion.div>
+    </div>
   );
 }

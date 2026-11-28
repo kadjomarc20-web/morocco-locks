@@ -15,7 +15,8 @@ import { Infos } from "@/components/sections/Infos";
 export default async function Accueil() {
   const donnees = await getDonneesSalon();
   const { infos } = donnees;
-  const coiffures = donnees.coiffures.filter((c) => c.visible);
+  // Les coiffures « mises en avant » (admin) passent en premier, avec un badge « Coup de cœur »
+  const coiffures = donnees.coiffures.filter((c) => c.visible).sort((a, b) => Number(b.mis_en_avant) - Number(a.mis_en_avant));
   const vedettes = donnees.produits.filter((p) => p.visible && p.mis_en_avant).slice(0, 4);
 
   return (

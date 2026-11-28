@@ -25,9 +25,9 @@ export function Footer({ infos }: { infos: Infos }) {
         </div>
         <nav aria-label="Pied de page">
           <p className="font-bold">Le site</p>
-          <ul className="mt-3 space-y-1">
+          <ul className="mt-1">
             {liensMenu.map((l) => (
-              <li key={l.href}><a href={l.href} className="inline-flex min-h-9 items-center text-encre-douce hover:text-accent">{l.label}</a></li>
+              <li key={l.href}><a href={l.href} className="inline-flex min-h-11 items-center text-encre-douce hover:text-accent">{l.label}</a></li>
             ))}
           </ul>
         </nav>

@@ -27,7 +27,7 @@ Au survol, elle se balance doucement. Au clavier ou en mouvement réduit : chang
 Le choix est appliqué avant l'affichage (script de tête avec nonce) : jamais de flash blanc.
 
 ## L'écran de chargement
-Sur fond rose, la tresse du logo **se dessine trait par trait**, le nom apparaît, puis l'écran **remonte comme un rideau** en s'arrondissant (≈ 1,3 s).
+Sur fond rose, la tresse du logo **se dessine trait par trait**, le nom apparaît, puis l'écran **remonte comme un rideau** en s'arrondissant (≈ 1,1 s).
 Une fois par visite seulement, passable d'un toucher, jamais affiché si le téléphone demande moins d'animations.
 Animé en CSS pur : il joue dès le premier affichage, sans attendre JavaScript. À garder court : au-delà de ~1,5 s, Google pénalise la vitesse.
 

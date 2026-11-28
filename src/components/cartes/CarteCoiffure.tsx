@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Clock } from "lucide-react";
+import { Clock, Heart } from "lucide-react";
 import { nomCategorie } from "@/content/categories";
 import { formatPrixDes } from "@/lib/prix";
 import { lienWhatsApp, messageCoiffure } from "@/lib/whatsapp";
@@ -21,7 +21,12 @@ export function CarteCoiffure({ coiffure, whatsapp }: { coiffure: Coiffure; what
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
         )}
-        <Badge className="absolute top-3 left-3 bg-fond-carte/90 backdrop-blur">{nomCategorie(coiffure.categorie)}</Badge>
+        <Badge className="absolute top-3 left-3 backdrop-blur">{nomCategorie(coiffure.categorie)}</Badge>
+        {coiffure.mis_en_avant && (
+          <Badge ton="accent" className="absolute top-3 right-3 gap-1">
+            <Heart className="size-3 fill-current" aria-hidden /> Coup de cœur
+          </Badge>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-baseline justify-between gap-3">

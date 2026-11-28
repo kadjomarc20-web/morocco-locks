@@ -25,6 +25,8 @@ export const textesBoutique = {
 
 // [À compléter] Remplacer par de vrais avis (idéalement copiés depuis Google Maps, avec l'accord des clientes)
 export const avis = {
+  /** Passer à true UNIQUEMENT avec de vrais avis : sinon la section affiche « Exemples, à remplacer » (jamais de faux avis publiés) */
+  verifies: false,
   surtitre: "Elles et ils en parlent",
   titre: "Avis clients",
   liste: [

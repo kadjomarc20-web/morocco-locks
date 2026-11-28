@@ -27,6 +27,7 @@ npm run dev                  # http://localhost:3000
 | [`docs/06-mise-en-ligne.md`](docs/06-mise-en-ligne.md) | publier sur Vercel |
 | [`docs/07-reste-a-faire.md`](docs/07-reste-a-faire.md) | ce qu'il manque (infos et photos de la gérante) |
 | [`docs/guide-admin.md`](docs/guide-admin.md) | utiliser l'admin (pour la gérante) |
+| [`docs/AUDIT.md`](docs/AUDIT.md) | le dernier audit (scores, problèmes corrigés) |
 | [`docs/PLAN.md`](docs/PLAN.md) | le plan de départ |
 
 ## Vérifications
