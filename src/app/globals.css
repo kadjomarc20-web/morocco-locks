@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* ═════════════════════════════════════════════════════════════════
+   🎨 COULEURS DU SITE : on les change ICI, tout le site suit.
+   Règle « 2 discrètes + 1 accent » (60 / 30 / 10), voir docs/03-design.md.
+   Thème sombre automatique selon le réglage du téléphone.
+   ═════════════════════════════════════════════════════════════════ */
+:root {
+  --fond: #fffbfa;          /* blanc cassé, 60 % */
+  --fond-rose: #f6d6dc;     /* rose poudré, 30 % */
+  --fond-carte: #ffffff;    /* cartes, fenêtres */
+  --encre: #2b1a20;         /* texte principal */
+  --encre-douce: #6b4e57;   /* texte secondaire */
+  --accent: #9e2a4b;        /* framboise profonde, 10 % : boutons, liens */
+  --accent-survol: #7f1f3b;
+  --sur-accent: #ffffff;    /* texte sur bouton */
+  --or: #b8893f;            /* filets décoratifs uniquement (jamais de texte) */
+  --ligne: #ecd3d9;
+  --ombre: 43 26 32;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #1a1215;        /* prune nuit */
+    --fond-rose: #3a242c;   /* rose fumé */
+    --fond-carte: #2a1c21;
+    --encre: #f8ecef;
+    --encre-douce: #c9aeb6;
+    --accent: #f08ca8;      /* rose vif */
+    --accent-survol: #f6b3c5;
+    --sur-accent: #1a1215;
+    --or: #d9b677;
+    --ligne: #4a323a;
+    --ombre: 0 0 0;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-fond: var(--fond);
+  --color-fond-rose: var(--fond-rose);
+  --color-fond-carte: var(--fond-carte);
+  --color-encre: var(--encre);
+  --color-encre-douce: var(--encre-douce);
+  --color-accent: var(--accent);
+  --color-accent-survol: var(--accent-survol);
+  --color-sur-accent: var(--sur-accent);
+  --color-or: var(--or);
+  --color-ligne: var(--ligne);
+  --font-titre: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+body {
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+::selection {
+  background: var(--fond-rose);
+  color: var(--encre);
+}
+
+/* Ombre douce teintée (jamais noire pure) */
+.ombre-douce {
+  box-shadow: 0 1px 2px rgb(var(--ombre) / 0.06), 0 18px 40px -18px rgb(var(--ombre) / 0.28);
+}
+
+/* Motif « tresse » très léger pour les fonds roses */
+.motif-tresse {
+  background-image: radial-gradient(circle at 1px 1px, rgb(var(--ombre) / 0.07) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   HERO « scroll story » (repris de Maison Fassi / khayt)
+   Sans JavaScript ou avec « réduire les animations » : simple liste lisible.
+   Avec JavaScript : la scène reste fixée et le scroll fait défiler les chapitres.
+   ═════════════════════════════════════════════════════════════════ */
+.story-frame,
+.story-progress {
+  display: none;
+}
+.story-texts {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .story-track {
+    height: calc(100svh - 4rem + (var(--n) - 1) * 80svh);
+  }
+  /* Collée sous la barre de menu (4rem) : rien n'est caché derrière, dès le chargement */
+  .js .story-sticky {
+    position: sticky;
+    top: 4rem;
+    display: flex;
+    height: calc(100svh - 4rem);
+    align-items: center;
+  }
+  .js .story-frame {
+    display: block;
+    height: min(30svh, 340px);
+  }
+  .js .story-progress {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .js .story-progress {
+      display: flex;
+    }
+    .js .story-texts {
+      min-height: 15rem;
+    }
+  }
+  .js .story-texts {
+    position: relative;
+    display: block;
+    min-height: 12.5rem;
+  }
+  .js .story-text {
+    position: absolute;
+    inset: 0 0 auto 0;
+    opacity: 0;
+  }
+  .js .story-img {
+    opacity: 0;
+  }
+  .js .story-text:first-child,
+  .js .story-img:first-child {
+    opacity: 1;
+  }
+  .js .story-inline {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .js .story-frame {
+      height: min(78svh, 680px);
+    }
+    .js .story-texts {
+      min-height: 17rem;
+    }
+  }
+}

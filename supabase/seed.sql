@@ -1,0 +1,17 @@
+-- Généré par scripts/generate-seed.mjs — ne pas modifier à la main.
+begin;
+insert into public.coiffures (nom, description, categorie, image_url, duree, prix_min, mis_en_avant, ordre) values ('Box braids', 'Tresses classiques, épaisseur et longueur au choix.', 'femmes', '/images/coiffures/box-braids.webp', '4 à 6 h', 300, true, 0);
+insert into public.coiffures (nom, description, categorie, image_url, duree, prix_min, mis_en_avant, ordre) values ('Knotless braids', 'Sans nœud à la racine : plus légères, plus naturelles.', 'femmes', '/images/coiffures/knotless.webp', '5 à 7 h', 400, true, 1);
+insert into public.coiffures (nom, description, categorie, image_url, duree, prix_min, mis_en_avant, ordre) values ('Nattes collées', 'Droites, en vagues ou en motifs, avec ou sans mèches.', 'femmes', '/images/coiffures/nattes-collees.webp', '1 à 3 h', 150, false, 2);
+insert into public.coiffures (nom, description, categorie, image_url, duree, prix_min, mis_en_avant, ordre) values ('Fulani braids', 'Nattes plaquées et tresses tombantes, perles en option.', 'femmes', '/images/coiffures/fulani.webp', '4 à 5 h', 350, false, 3);
+insert into public.coiffures (nom, description, categorie, image_url, duree, prix_min, mis_en_avant, ordre) values ('Départ de locks', 'Création de locks sur cheveux naturels.', 'hommes', '/images/coiffures/locks.webp', '3 à 5 h', 300, true, 4);
+insert into public.coiffures (nom, description, categorie, image_url, duree, prix_min, mis_en_avant, ordre) values ('Twists homme', 'Vanilles sur cheveux courts ou mi-longs.', 'hommes', '/images/coiffures/twists.webp', '1 h 30 à 3 h', 150, false, 5);
+insert into public.coiffures (nom, description, categorie, image_url, duree, prix_min, mis_en_avant, ordre) values ('Nattes plaquées homme', 'Lignes nettes, droites ou en motifs.', 'hommes', '/images/coiffures/nattes-homme.webp', '1 à 2 h', 100, false, 6);
+insert into public.coiffures (nom, description, categorie, image_url, duree, prix_min, mis_en_avant, ordre) values ('Tissage', 'Pose de tissage cousu, finition naturelle.', 'meches', '/images/coiffures/tissage.webp', '2 à 4 h', 300, true, 7);
+insert into public.coiffures (nom, description, categorie, image_url, duree, prix_min, mis_en_avant, ordre) values ('Crochet braids', 'Mèches posées au crochet : rapide et volumineux.', 'meches', '/images/coiffures/crochet.webp', '2 à 3 h', 250, false, 8);
+insert into public.produits (nom, description, prix, image_url, mis_en_avant, ordre) values ('Mèches X-pression', 'Pour box braids et knotless. Plusieurs couleurs.', 30, '/images/produits/meches-xpression.webp', true, 0);
+insert into public.produits (nom, description, prix, image_url, mis_en_avant, ordre) values ('Mèches ombré', 'Dégradé deux tons : noir, cuivre, blond, bordeaux.', 40, '/images/produits/meches-ombre.webp', true, 1);
+insert into public.produits (nom, description, prix, image_url, mis_en_avant, ordre) values ('Huile de soin cuir chevelu', 'Hydrate et apaise sous les tresses.', 80, '/images/produits/huile.webp', true, 2);
+insert into public.produits (nom, description, prix, image_url, mis_en_avant, ordre) values ('Mousse fixante', 'Pour une finition nette et brillante.', 70, '/images/produits/mousse.webp', true, 3);
+insert into public.infos_salon (id, telephone, whatsapp, adresse, maps_url, instagram_url, tiktok_url) values (1, '+212 6 00 00 00 00', '212600000000', 'Fès, Maroc', 'https://www.google.com/maps/search/?api=1&query=Morocco+Locks+F%C3%A8s', null, null) on conflict (id) do nothing;
+commit;

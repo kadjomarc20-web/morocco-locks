@@ -1,0 +1,33 @@
+import { CalendarHeart } from "lucide-react";
+import { chapitresHero } from "@/content/hero";
+import { salon } from "@/content/salon";
+import { Button } from "@/components/ui/Button";
+import { StatutOuverture } from "@/components/layout/StatutOuverture";
+import { HeroStory } from "./HeroStory";
+
+/** Section d'accueil : titre principal (pour Google) + chapitres qui défilent au scroll. */
+export function Hero() {
+  return (
+    <section aria-labelledby="hero-titre" className="relative overflow-x-clip">
+      <HeroStory
+        chapitres={chapitresHero}
+        entete={
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <h1 id="hero-titre" className="text-sm font-semibold text-encre-douce">
+              {salon.nom} · Salon de tresses à {salon.ville}
+            </h1>
+            <span className="hidden sm:block"><StatutOuverture className="text-encre-douce" /></span>
+          </div>
+        }
+        actions={
+          <div className="flex flex-wrap gap-3">
+            <Button href="#rendez-vous" taille="lg">
+              <CalendarHeart className="size-5" aria-hidden /> Prendre rendez-vous
+            </Button>
+            <span className="hidden sm:block"><Button href="#coiffures" variante="contour" taille="lg">Voir les coiffures</Button></span>
+          </div>
+        }
+      />
+    </section>
+  );
+}

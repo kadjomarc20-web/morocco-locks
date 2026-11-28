@@ -1,0 +1,119 @@
+{
+  "_note": "Données de démonstration : affichées tant que Supabase n'est pas branché, et copiées dans la base par supabase/seed.sql (npm run seed:sql). Tout ce qui est provisoire est marqué [À compléter] dans docs/07-reste-a-faire.md.",
+  "infos": {
+    "telephone": "+212 6 00 00 00 00",
+    "whatsapp": "212600000000",
+    "adresse": "Fès, Maroc",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Morocco+Locks+F%C3%A8s",
+    "instagram_url": null,
+    "tiktok_url": null
+  },
+  "coiffures": [
+    {
+      "nom": "Box braids",
+      "categorie": "femmes",
+      "description": "Tresses classiques, épaisseur et longueur au choix.",
+      "duree": "4 à 6 h",
+      "prix_min": 300,
+      "image": "/images/coiffures/box-braids.webp",
+      "vedette": true
+    },
+    {
+      "nom": "Knotless braids",
+      "categorie": "femmes",
+      "description": "Sans nœud à la racine : plus légères, plus naturelles.",
+      "duree": "5 à 7 h",
+      "prix_min": 400,
+      "image": "/images/coiffures/knotless.webp",
+      "vedette": true
+    },
+    {
+      "nom": "Nattes collées",
+      "categorie": "femmes",
+      "description": "Droites, en vagues ou en motifs, avec ou sans mèches.",
+      "duree": "1 à 3 h",
+      "prix_min": 150,
+      "image": "/images/coiffures/nattes-collees.webp"
+    },
+    {
+      "nom": "Fulani braids",
+      "categorie": "femmes",
+      "description": "Nattes plaquées et tresses tombantes, perles en option.",
+      "duree": "4 à 5 h",
+      "prix_min": 350,
+      "image": "/images/coiffures/fulani.webp"
+    },
+    {
+      "nom": "Départ de locks",
+      "categorie": "hommes",
+      "description": "Création de locks sur cheveux naturels.",
+      "duree": "3 à 5 h",
+      "prix_min": 300,
+      "image": "/images/coiffures/locks.webp",
+      "vedette": true
+    },
+    {
+      "nom": "Twists homme",
+      "categorie": "hommes",
+      "description": "Vanilles sur cheveux courts ou mi-longs.",
+      "duree": "1 h 30 à 3 h",
+      "prix_min": 150,
+      "image": "/images/coiffures/twists.webp"
+    },
+    {
+      "nom": "Nattes plaquées homme",
+      "categorie": "hommes",
+      "description": "Lignes nettes, droites ou en motifs.",
+      "duree": "1 à 2 h",
+      "prix_min": 100,
+      "image": "/images/coiffures/nattes-homme.webp"
+    },
+    {
+      "nom": "Tissage",
+      "categorie": "meches",
+      "description": "Pose de tissage cousu, finition naturelle.",
+      "duree": "2 à 4 h",
+      "prix_min": 300,
+      "image": "/images/coiffures/tissage.webp",
+      "vedette": true
+    },
+    {
+      "nom": "Crochet braids",
+      "categorie": "meches",
+      "description": "Mèches posées au crochet : rapide et volumineux.",
+      "duree": "2 à 3 h",
+      "prix_min": 250,
+      "image": "/images/coiffures/crochet.webp"
+    }
+  ],
+  "produits": [
+    {
+      "nom": "Mèches X-pression",
+      "description": "Pour box braids et knotless. Plusieurs couleurs.",
+      "prix": 30,
+      "image": "/images/produits/meches-xpression.webp",
+      "vedette": true
+    },
+    {
+      "nom": "Mèches ombré",
+      "description": "Dégradé deux tons : noir, cuivre, blond, bordeaux.",
+      "prix": 40,
+      "image": "/images/produits/meches-ombre.webp",
+      "vedette": true
+    },
+    {
+      "nom": "Huile de soin cuir chevelu",
+      "description": "Hydrate et apaise sous les tresses.",
+      "prix": 80,
+      "image": "/images/produits/huile.webp",
+      "vedette": true
+    },
+    {
+      "nom": "Mousse fixante",
+      "description": "Pour une finition nette et brillante.",
+      "prix": 70,
+      "image": "/images/produits/mousse.webp",
+      "vedette": true
+    }
+  ]
+}
