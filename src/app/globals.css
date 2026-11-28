@@ -366,12 +366,11 @@ html[data-intro="vue"] .chargement {
   to { opacity: 1; translate: 0 0; scale: 1; }
 }
 
-/* Indice affiché une fois : une petite bulle à gauche de la perle */
+/* Indice affiché une fois : sous la perle sur téléphone (le logo est à gauche), à sa gauche sur grand écran */
 .perle-indice {
   position: absolute;
-  top: 1.85rem;
-  right: 100%;
-  margin-right: 0.25rem;
+  top: 3.6rem;
+  right: -0.75rem;
   white-space: nowrap;
   border-radius: 999px;
   background: var(--encre);
@@ -381,6 +380,13 @@ html[data-intro="vue"] .chargement {
   font-weight: 600;
   box-shadow: 0 6px 16px rgb(var(--ombre) / 0.25);
   pointer-events: none;
+}
+@media (min-width: 640px) {
+  .perle-indice {
+    top: 1.85rem;
+    right: 100%;
+    margin-right: 0.25rem;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .perle-indice {

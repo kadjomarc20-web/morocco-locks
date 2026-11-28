@@ -34,6 +34,7 @@ Gravité : 4 catastrophique · 3 majeur · 2 mineur · 1 cosmétique.
 | 10 | Liens du pied de page : zone tactile 36 px | 2 | 44 × 44 px | `min-h-11` |
 | 11 | Page /boutique sans `h1`, puis ordre des titres h1 → h3 | 2 | WCAG 1.3.1 | `Section principal` (h1) et cartes en h2 |
 | 12 | Bouton WhatsApp flottant hors des zones de la page | 1 | Bonnes pratiques | Dans un `<aside aria-label="Contact rapide">` |
+| 13 | Sur téléphone, la bulle « Tirez-moi » chevauchait le logo (vu en vidéo) | 1 | Lisibilité | Bulle placée sous la perle sur petit écran |
 
 ## Ce qui est déjà très bien
 - Le test « Trunk » passe : nom du salon, menu, action principale (« Prendre rendez-vous ») visibles partout.
