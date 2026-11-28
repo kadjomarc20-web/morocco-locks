@@ -17,7 +17,7 @@ un rose poudré en fond, une seule couleur forte : la framboise. Le motif « tre
 | Or (`--or`) | décor | `#B8893F` | `#D9B677` |
 
 L'accent ne sert qu'aux boutons principaux, aux prix, aux surtitres et aux liens actifs. L'or ne sert qu'aux filets et aux étoiles (jamais au texte).
-Le thème sombre suit le réglage du téléphone, ou le choix fait avec la **perle** (mémorisé).
+Le thème sombre suit le réglage du téléphone, ou le choix fait avec le bouton **lune / soleil** (mémorisé).
 
 ## Le mode sombre : lune / soleil
 Le bouton du menu montre une **petite lune** le jour et un **petit soleil** la nuit (icônes Lucide, comme dans les autres projets).
