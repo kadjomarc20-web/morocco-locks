@@ -26,6 +26,10 @@ function natte(x, largeur, hauteur, couleur, ombre, phase, epaisseur) {
 }
 
 function visuel(largeur, hauteur, graine, label) {
+  const etiquette = label
+    ? `<rect x="${largeur / 2 - 130}" y="${hauteur - 96}" width="260" height="48" rx="24" fill="#fffbfa" opacity=".9"/>
+    <text x="50%" y="${hauteur - 64}" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2b1a20">${label}</text>`
+    : "";
   const [fond, brin, brin2] = PALETTES[graine % PALETTES.length];
   const nb = 5 + (graine % 4);
   const pas = largeur / nb;
@@ -41,8 +45,7 @@ function visuel(largeur, hauteur, graine, label) {
     <rect width="100%" height="100%" fill="url(#g)"/>
     <g opacity=".92">${nattes}</g>
     <rect width="100%" height="100%" fill="url(#l)"/>
-    <rect x="${largeur / 2 - 130}" y="${hauteur - 96}" width="260" height="48" rx="24" fill="#fffbfa" opacity=".9"/>
-    <text x="50%" y="${hauteur - 64}" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2b1a20">${label}</text>
+    ${etiquette}
   </svg>`);
 }
 
@@ -51,14 +54,15 @@ const lots = {
   coiffures: ["box-braids", "knotless", "nattes-collees", "fulani", "locks", "twists", "nattes-homme", "tissage", "crochet"],
   produits: ["meches-xpression", "meches-ombre", "huile", "mousse"],
 };
-const formats = { hero: [1080, 1350], coiffures: [900, 1125], produits: [800, 800] };
+// Hero : paysage plein écran, sans étiquette (le texte du hero est posé dessus)
+const formats = { hero: [1920, 1200], coiffures: [900, 1125], produits: [800, 800] };
 
 let graine = 0;
 for (const [dossier, noms] of Object.entries(lots)) {
   mkdirSync(`public/images/${dossier}`, { recursive: true });
   const [w, h] = formats[dossier];
   for (const nom of noms) {
-    await sharp(visuel(w, h, graine++, "Photo à venir")).webp({ quality: 82 }).toFile(`public/images/${dossier}/${nom}.webp`);
+    await sharp(visuel(w, h, graine++, dossier === "hero" ? "" : "Photo à venir")).webp({ quality: 82 }).toFile(`public/images/${dossier}/${nom}.webp`);
   }
   console.log(`${dossier} : ${noms.length} visuels`);
 }

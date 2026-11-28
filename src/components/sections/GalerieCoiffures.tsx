@@ -5,12 +5,14 @@ import { CATEGORIES, type CategorieId } from "@/content/categories";
 import type { Coiffure } from "@/types/salon";
 import { cn } from "@/lib/cn";
 import { CarteCoiffure } from "@/components/cartes/CarteCoiffure";
+import { DetailCoiffure } from "@/components/cartes/DetailCoiffure";
 
 type Filtre = "tout" | CategorieId;
 
-/** Filtres Tout / Femmes / Hommes / Mèches + grille de coiffures (cascade CSS à chaque filtre). */
+/** Filtres Tout / Femmes / Hommes / Mèches + grille (2 par ligne sur téléphone) + détail au toucher. */
 export function GalerieCoiffures({ coiffures, whatsapp }: { coiffures: Coiffure[]; whatsapp: string }) {
   const [filtre, setFiltre] = useState<Filtre>("tout");
+  const [ouverte, setOuverte] = useState<Coiffure | null>(null);
   const filtres = [{ id: "tout" as const, court: "Tout" }, ...CATEGORIES.filter((c) => coiffures.some((x) => x.categorie === c.id))];
   const liste = filtre === "tout" ? coiffures : coiffures.filter((c) => c.categorie === filtre);
 
@@ -33,14 +35,15 @@ export function GalerieCoiffures({ coiffures, whatsapp }: { coiffures: Coiffure[
         ))}
       </div>
       <p className="sr-only" aria-live="polite">{liste.length} coiffure(s) affichée(s)</p>
-      <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
         {liste.map((c, i) => (
           // La clé change avec le filtre : les cartes rejouent leur apparition
           <li key={`${filtre}-${c.id}`} className="carte-galerie" style={{ "--i": i } as CSSProperties}>
-            <CarteCoiffure coiffure={c} whatsapp={whatsapp} />
+            <CarteCoiffure coiffure={c} onOuvrir={() => setOuverte(c)} />
           </li>
         ))}
       </ul>
+      <DetailCoiffure coiffure={ouverte} whatsapp={whatsapp} onFermer={() => setOuverte(null)} />
     </>
   );
 }

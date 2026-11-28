@@ -10,6 +10,8 @@ const variantes = {
   plein: "bg-accent text-sur-accent hover:bg-accent-survol",
   /** Bouton secondaire : contour */
   contour: "border border-encre/25 text-encre hover:border-accent hover:text-accent",
+  /** Contour clair, posé sur une photo (hero) */
+  clair: "border border-white/60 text-[#fffbfa] backdrop-blur-sm hover:bg-white/15",
   /** Discret, sur fond rose */
   doux: "bg-fond-carte text-encre hover:text-accent ombre-douce",
 } as const;

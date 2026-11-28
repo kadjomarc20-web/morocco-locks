@@ -1,5 +1,17 @@
 # Audit — 29 novembre 2026
 
+## Mise à jour (après les retours : hero plein écran, galerie 2 par ligne, lune / soleil)
+| Mesure | Résultat |
+|---|---|
+| Lighthouse mobile | **92 – 94** / 100 / 100 / 100 (LCP 2,7 – 3,0 s, CLS 0) |
+| Lighthouse ordinateur | **99** / 100 / 100 / 100 |
+| axe-core (accueil, boutique, admin × clair/sombre) | **0** |
+| Parcours | détail d'une coiffure : ouvre, se ferme au geste « retour » ; « Rendez-vous » descend au formulaire avec la coiffure déjà choisie ; thème lune / soleil OK ; aucune erreur console |
+
+Texte du hero sur photo : blanc sur voile prune (dégradé 35 → 88 %), lisible sur photo claire comme foncée — à revérifier avec les vraies photos.
+
+## Premier audit
+
 **Méthode** : skills `ux-heuristics` (Krug + Nielsen) et `refactoring-ui` ; Lighthouse 12 (mobile 4G simulée + ordinateur) et axe-core 4 (WCAG 2.1 AA + bonnes pratiques),
 en clair et en sombre ; revue de sécurité du code ; parcours réels dans Chromium (iPhone 13, iPhone SE, Pixel 7, ordinateur 1440 × 900).
 À refaire après chaque grosse modification.

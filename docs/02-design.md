@@ -19,12 +19,11 @@ un rose poudré en fond, une seule couleur forte : la framboise. Le motif « tre
 L'accent ne sert qu'aux boutons principaux, aux prix, aux surtitres et aux liens actifs. L'or ne sert qu'aux filets et aux étoiles (jamais au texte).
 Le thème sombre suit le réglage du téléphone, ou le choix fait avec la **perle** (mémorisé).
 
-## Le mode sombre : la « perle à tirer »
-Au lieu de l'icône soleil / lune habituelle, une petite **cordelette tressée** pend de la barre de menu avec une **perle** au bout,
-comme le cordon d'une lampe. On la tire : la cordelette descend et rebondit, puis le nouveau thème s'étend **en cercle depuis la perle**
-(View Transitions du navigateur). La perle est d'encre le jour (« éteindre ») et devient dorée et lumineuse la nuit (« rallumer »).
-Au survol, elle se balance doucement. Au clavier ou en mouvement réduit : changement instantané.
-Le choix est appliqué avant l'affichage (script de tête avec nonce) : jamais de flash blanc.
+## Le mode sombre : lune / soleil
+Le bouton du menu montre une **petite lune** le jour et un **petit soleil** la nuit (icônes Lucide, comme dans les autres projets).
+Les deux icônes se croisent en tournant, et le nouveau thème s'étend **en cercle depuis le bouton** (View Transitions du navigateur).
+Au clavier ou en mouvement réduit : changement instantané. Le choix est mémorisé et appliqué avant l'affichage (pas de flash blanc).
+(Une version « perle à tirer » a été essayée puis remplacée à la demande.)
 
 ## L'écran de chargement
 Sur fond rose, la tresse du logo **se dessine trait par trait**, le nom apparaît, puis l'écran **remonte comme un rideau** en s'arrondissant (≈ 1,1 s).
@@ -50,9 +49,9 @@ Chargées par `next/font` : hébergées sur le site lui-même, pas d'appel à Go
 ## Animations
 | Où | Quoi | Réglage |
 |---|---|---|
-| Hero | Scène fixée : les photos se fondent et zooment lentement, les textes montent, une barre de progression avance | `components/sections/hero/reglages.ts` |
+| Hero | **Plein écran** : la photo occupe toute la scène, le texte est posé dessus et **change de place** d'un chapitre à l'autre (gauche, droite, bas, centre ; toujours en bas sur téléphone). Au scroll, photo et texte changent ensemble (fondu + zoom lent). Voile sombre pour la lisibilité | `components/sections/hero/reglages.ts`, `content/hero.ts` |
 | Sections | Titre et cartes apparaissent en glissant | `components/motion/Reveal.tsx` |
-| Galerie | Les cartes se réorganisent en douceur au changement de filtre | `GalerieCoiffures.tsx` |
+| Galerie | 2 cartes par ligne sur téléphone ; elles réapparaissent en cascade au changement de filtre. Toucher une carte ouvre le détail (panneau qui monte du bas, le geste « retour » le ferme) | `GalerieCoiffures.tsx`, `DetailCoiffure.tsx` |
 | Cartes | Zoom léger de la photo au survol | `CarteCoiffure.tsx` |
 
 Toutes les animations sont coupées si le téléphone demande de « réduire les animations ». Sans JavaScript, le hero devient une simple liste lisible.

@@ -10,7 +10,7 @@ Les fichiers marqués ✏️ dans leur première ligne sont faits pour être mod
 | Le nom du salon, le slogan, la description Google, les mots-clés | `src/content/salon.ts` |
 | Les **horaires** (badge « Ouvert », pied de page, Google) | `src/content/salon.ts` → `horaires` |
 | La position GPS (pour Google) | `src/content/salon.ts` → `geo` |
-| Les textes du **hero** (les 4 chapitres qui défilent) | `src/content/hero.ts` |
+| Les textes du **hero** (les 4 chapitres qui défilent) et **où le texte se pose** sur la photo (`placement`) | `src/content/hero.ts` |
 | Les titres des sections, les **étapes**, les **avis**, la **FAQ** | `src/content/accueil.ts` |
 | Les liens du menu | `src/content/navigation.ts` |
 | Les catégories (Femmes / Hommes / Mèches) | `src/content/categories.ts` (+ la migration SQL, voir ce fichier) |
@@ -27,10 +27,11 @@ Les fichiers marqués ✏️ dans leur première ligne sont faits pour être mod
 | Les **couleurs** (thème clair et sombre) | `src/app/globals.css`, tout en haut (`:root` = clair, `[data-theme="dark"]` = sombre) |
 | Les **polices** | `src/app/layout.tsx` (Fraunces pour les titres, Manrope pour le texte) |
 | L'effet du hero (fondu, zoom) | `src/components/sections/hero/reglages.ts` |
+| Le voile sombre sur les photos du hero (lisibilité du texte) | `src/app/globals.css` → `.hero-voile` |
 | La longueur du scroll du hero | `src/app/globals.css` → `.story-track` (« 80svh » par chapitre) |
 | Le bouton (forme, couleurs) | `src/components/ui/Button.tsx` |
 | L'**écran de chargement** (tresse qui se dessine, rideau) | `src/components/motion/EcranChargement.tsx` + « ÉCRAN DE CHARGEMENT » dans `globals.css` (durées) |
-| La **perle du mode sombre** (cordon de lampe) | `src/components/layout/PerleTheme.tsx`, `src/lib/theme.ts` + « PERLE DU THÈME » dans `globals.css` |
+| Le **bouton du mode sombre** (lune / soleil) | `src/components/layout/BoutonTheme.tsx`, `src/lib/theme.ts` + « BOUTON DU THÈME » dans `globals.css` |
 | Le bouton menu « tourbillon » (téléphone) | `src/components/layout/MenuMobile.tsx` + `toggle-btn` dans `globals.css` |
 | L'ordre des sections de l'accueil | `src/app/(site)/page.tsx` (une ligne = une section) |
 | Le logo | `src/components/layout/Logo.tsx` |
@@ -49,7 +50,7 @@ Les fichiers marqués ✏️ dans leur première ligne sont faits pour être mod
 | Section | Composant | Ses textes |
 |---|---|---|
 | Hero | `src/components/sections/hero/` | `src/content/hero.ts` |
-| Coiffures (galerie + filtres) | `src/components/sections/Coiffures.tsx`, `GalerieCoiffures.tsx`, `src/components/cartes/CarteCoiffure.tsx` | `textesCoiffures` |
+| Coiffures (galerie + filtres + détail) | `src/components/sections/Coiffures.tsx`, `GalerieCoiffures.tsx`, `src/components/cartes/CarteCoiffure.tsx` (carte), `DetailCoiffure.tsx` (panneau de détail) | `textesCoiffures` |
 | Comment ça marche | `src/components/sections/Etapes.tsx` | `etapes` |
 | Boutique (accueil) | `src/components/sections/BoutiqueApercu.tsx`, `src/components/cartes/CarteProduit.tsx` | `textesBoutique` |
 | Page boutique | `src/app/(site)/boutique/page.tsx` | `textesBoutique` |

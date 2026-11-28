@@ -4,15 +4,25 @@ import Image from "next/image";
 import { useRef } from "react";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import type { ChapitreHero } from "@/content/hero";
+import { cn } from "@/lib/cn";
 import { reglagesHero } from "./reglages";
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
+/** Où le texte se pose sur la photo (grand écran). Sur téléphone : toujours en bas. */
+const placements: Record<ChapitreHero["placement"], string> = {
+  gauche: "lg:items-center lg:justify-start lg:text-left",
+  droite: "lg:items-center lg:justify-end lg:text-right",
+  centre: "lg:items-center lg:justify-center lg:text-center",
+  "bas-gauche": "lg:items-end lg:justify-start lg:text-left",
+};
+
 /**
- * Scène fixée à l'écran : le scroll fait défiler les chapitres (fondu croisé + zoom lent
- * de la photo, texte qui monte). Aucun rendu React pendant le scroll : on écrit directement
- * les styles (fluide même sur un petit téléphone). Sans JS / mouvement réduit : liste simple (CSS).
- * Repris de StoryStage (Maison Fassi), adapté en hero.
+ * Hero plein écran : la photo occupe toute la scène, le texte est posé dessus.
+ * Au scroll, la photo ET le texte changent ensemble (fondu croisé + zoom lent), et le texte
+ * change de place d'un chapitre à l'autre. Aucun rendu React pendant le scroll : styles écrits
+ * directement (fluide même sur un petit téléphone). Sans JS / mouvement réduit : une carte
+ * photo par chapitre, les unes sous les autres (CSS, globals.css → « HERO »).
  */
 export function HeroStory({ chapitres, entete, actions }: { chapitres: ChapitreHero[]; entete: React.ReactNode; actions: React.ReactNode }) {
   const piste = useRef<HTMLDivElement>(null);
@@ -29,18 +39,17 @@ export function HeroStory({ chapitres, entete, actions }: { chapitres: ChapitreH
       const entree = i === 0 ? 1 : (x - i + fondu) / (2 * fondu);
       const sortie = i === n - 1 ? 1 : (i + 1 + fondu - x) / (2 * fondu);
       const o = clamp(Math.min(entree, sortie));
-      const local = clamp(x - i);
       const img = images.current[i];
       const txt = textes.current[i];
       if (img) {
         img.style.opacity = String(o);
-        img.style.transform = `scale(${(zoomDepart + (zoomArrivee - zoomDepart) * local).toFixed(4)})`;
+        img.style.transform = `scale(${(zoomDepart + (zoomArrivee - zoomDepart) * clamp(x - i)).toFixed(4)})`;
       }
       if (txt) {
         // Le texte sortant s'efface avant l'arrivée du suivant : jamais deux textes superposés
         const t = clamp((o - 0.5) * 2);
         txt.style.opacity = String(t);
-        txt.style.transform = `translateY(${((1 - t) * (x < i + 0.5 ? 20 : -20)).toFixed(1)}px)`;
+        txt.style.transform = `translateY(${((1 - t) * (x < i + 0.5 ? 28 : -28)).toFixed(1)}px)`;
         txt.setAttribute("aria-hidden", t < 0.5 ? "true" : "false");
       }
     });
@@ -50,37 +59,41 @@ export function HeroStory({ chapitres, entete, actions }: { chapitres: ChapitreH
 
   return (
     <div ref={piste} className="story-track" style={{ "--n": n } as React.CSSProperties}>
-      <div className="story-sticky">
-        <div className="mx-auto grid w-full max-w-6xl gap-5 px-5 py-4 md:px-8 md:py-10 lg:grid-cols-12 lg:items-center lg:gap-10">
-          {/* Photos superposées (décoratives : chaque chapitre a aussi sa photo dans la liste) */}
-          <div aria-hidden className="story-frame relative overflow-hidden rounded-[2rem] bg-fond-rose lg:order-2 lg:col-span-6 lg:col-start-7">
-            {chapitres.map((c, i) => (
-              <div key={c.id} ref={(el) => { images.current[i] = el; }} className="story-img absolute inset-0 will-change-transform">
-                <Image src={c.image.src} alt="" fill loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
-              </div>
-            ))}
-            <span className="pointer-events-none absolute inset-3 rounded-[1.6rem] border border-white/40" />
-          </div>
+      <div className="story-sticky hero-scene relative overflow-hidden">
+        {/* Les photos plein écran, superposées (décoratives : chaque chapitre a aussi sa photo en secours) */}
+        <div aria-hidden className="hero-photos absolute inset-0">
+          {chapitres.map((c, i) => (
+            <div key={c.id} ref={(el) => { images.current[i] = el; }} className="story-img absolute inset-0 will-change-transform">
+              <Image src={c.image.src} alt="" fill loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} sizes="100vw" className="object-cover" />
+            </div>
+          ))}
+          <div className="hero-voile absolute inset-0" />
+        </div>
 
-          <div className="lg:order-1 lg:col-span-6">
-            {entete}
-            <ol className="story-texts mt-4 lg:mt-6">
-              {chapitres.map((c, i) => (
-                <li key={c.id} ref={(el) => { textes.current[i] = el; }} className="story-text">
-                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-accent">{c.surtitre}</p>
-                  <p className="mt-3 font-titre text-[1.9rem] leading-[1.05] font-medium text-balance sm:text-5xl lg:text-6xl">{c.titre}</p>
-                  <p className="mt-3 max-w-md text-base text-encre-douce text-pretty sm:text-lg lg:mt-4">{c.texte}</p>
-                  <figure className="story-inline mt-6">
-                    <Image src={c.image.src} alt={c.image.alt} width={900} height={1125} sizes="(min-width: 1024px) 560px, 100vw" className="aspect-[4/5] w-full rounded-[2rem] object-cover" />
-                  </figure>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-5 lg:mt-8">{actions}</div>
-            <div aria-hidden className="story-progress mt-5 max-w-sm lg:mt-8 items-center gap-4 text-xs font-semibold text-encre-douce">
+        <div className="relative z-10 mx-auto flex h-full w-full max-w-6xl flex-col px-5 py-5 md:px-8 md:py-10">
+          {entete}
+          <ol className="story-texts relative mt-4 flex-1">
+            {chapitres.map((c, i) => (
+              <li key={c.id} ref={(el) => { textes.current[i] = el; }} className={cn("story-text hero-chapitre items-end justify-start text-left", placements[c.placement])}>
+                {/* Secours sans JS : la photo du chapitre derrière son texte */}
+                <span className="story-inline">
+                  <Image src={c.image.src} alt={c.image.alt} fill sizes="100vw" className="object-cover" />
+                  <span className="hero-voile absolute inset-0" />
+                </span>
+                <div className="relative max-w-xl">
+                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#f6b3c5]">{c.surtitre}</p>
+                  <p className="mt-3 font-titre text-[2.1rem] leading-[1.05] font-medium text-balance text-[#fffbfa] sm:text-5xl lg:text-7xl">{c.titre}</p>
+                  <p className={cn("mt-3 max-w-md text-base text-[#fffbfa]/85 text-pretty sm:text-lg lg:mt-5", c.placement === "droite" && "lg:ml-auto", c.placement === "centre" && "lg:mx-auto")}>{c.texte}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-5 lg:mt-8">
+            {actions}
+            <div aria-hidden className="story-progress w-full max-w-56 items-center gap-4 text-xs font-semibold text-[#fffbfa]/80">
               <span><span ref={compteur}>01</span> / {String(n).padStart(2, "0")}</span>
-              <span className="relative h-0.5 flex-1 overflow-hidden rounded bg-ligne">
-                <span ref={barre} className="absolute inset-0 origin-left scale-x-0 bg-accent" />
+              <span className="relative h-0.5 flex-1 overflow-hidden rounded bg-white/25">
+                <span ref={barre} className="absolute inset-0 origin-left scale-x-0 bg-[#f6b3c5]" />
               </span>
             </div>
           </div>

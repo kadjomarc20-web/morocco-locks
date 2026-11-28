@@ -3,7 +3,7 @@
 /* ═════════════════════════════════════════════════════════════════
    🎨 COULEURS DU SITE : on les change ICI, tout le site suit.
    Règle « 2 discrètes + 1 accent » (60 / 30 / 10), voir docs/03-design.md.
-   Thème sombre : la « perle » du menu, sinon le réglage du téléphone.
+   Thème sombre : le bouton lune / soleil du menu, sinon le réglage du téléphone.
    ═════════════════════════════════════════════════════════════════ */
 :root {
   --fond: #fffbfa;          /* blanc cassé, 60 % */
@@ -20,7 +20,7 @@
   color-scheme: light;
 }
 
-/* Thème sombre : choisi avec la perle (data-theme, voir lib/scripts-tete.ts),
+/* Thème sombre : choisi avec le bouton lune / soleil (data-theme, voir lib/scripts-tete.ts),
    ou réglage du téléphone si JavaScript est coupé. */
 :root[data-theme="dark"] {
   --fond: #1a1215;        /* prune nuit */
@@ -115,19 +115,52 @@ body {
 }
 
 /* ═════════════════════════════════════════════════════════════════
-   HERO « scroll story » (repris de Maison Fassi / khayt)
-   Sans JavaScript ou avec « réduire les animations » : simple liste lisible.
-   Avec JavaScript : la scène reste fixée et le scroll fait défiler les chapitres.
+   HERO plein écran « scroll story » (components/sections/hero/HeroStory.tsx)
+   Avec JavaScript : la scène reste collée sous le menu, la photo occupe tout,
+   le texte posé dessus change avec elle au scroll.
+   Sans JavaScript ou avec « réduire les animations » : une carte photo par chapitre.
    ═════════════════════════════════════════════════════════════════ */
-.story-frame,
+.hero-scene {
+  background: #1a1215; /* prune nuit, sous les photos (même en thème clair) */
+}
+/* Voile sombre : garde le texte blanc lisible sur n'importe quelle photo */
+.hero-voile {
+  background:
+    linear-gradient(to top, rgb(26 18 21 / 0.88) 0%, rgb(26 18 21 / 0.35) 45%, rgb(26 18 21 / 0.55) 100%),
+    rgb(26 18 21 / 0.2);
+}
+@media (min-width: 1024px) {
+  .hero-voile {
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 55%, rgb(26 18 21 / 0.25), rgb(26 18 21 / 0.7)),
+      rgb(26 18 21 / 0.3);
+  }
+}
+
+/* --- Secours (sans JS / mouvement réduit) : cartes photo empilées ---
+   (alignement du texte : classes Tailwind du <li>, voir « placements » dans HeroStory.tsx) */
+.hero-photos,
 .story-progress {
   display: none;
 }
 .story-texts {
   display: grid;
-  gap: 3rem;
+  gap: 1rem;
+}
+.hero-chapitre {
+  position: relative;
+  display: flex;
+  min-height: 70svh;
+  overflow: hidden;
+  border-radius: 2rem;
+  padding: 2rem 1.5rem;
+}
+.story-inline {
+  position: absolute;
+  inset: 0;
 }
 
+/* --- Mode « film » --- */
 @media (prefers-reduced-motion: no-preference) {
   .js .story-track {
     height: calc(100svh - 4rem + (var(--n) - 1) * 80svh);
@@ -136,51 +169,38 @@ body {
   .js .story-sticky {
     position: sticky;
     top: 4rem;
-    display: flex;
     height: calc(100svh - 4rem);
-    align-items: center;
   }
-  .js .story-frame {
+  .js .hero-photos {
     display: block;
-    height: min(30svh, 340px);
   }
   .js .story-progress {
     display: none;
   }
-  @media (min-width: 640px) {
-    .js .story-progress {
-      display: flex;
-    }
-    .js .story-texts {
-      min-height: 15rem;
-    }
-  }
   .js .story-texts {
-    position: relative;
     display: block;
-    min-height: 12.5rem;
   }
-  .js .story-text {
+  .js .hero-chapitre {
     position: absolute;
-    inset: 0 0 auto 0;
+    inset: 0;
+    min-height: 0;
+    border-radius: 0;
+    padding: 0;
     opacity: 0;
   }
   .js .story-img {
     opacity: 0;
   }
-  .js .story-text:first-child,
+  .js .hero-chapitre:first-child,
   .js .story-img:first-child {
     opacity: 1;
   }
   .js .story-inline {
     display: none;
   }
-  @media (min-width: 1024px) {
-    .js .story-frame {
-      height: min(78svh, 680px);
-    }
-    .js .story-texts {
-      min-height: 17rem;
+  @media (min-width: 640px) {
+    .js .story-progress {
+      display: flex;
     }
   }
 }
@@ -217,65 +237,25 @@ body {
 }
 
 /* ═════════════════════════════════════════════════════════════════
-   PERLE DU THÈME (components/layout/PerleTheme.tsx)
-   Une cordelette tressée qui pend du haut de la barre, une perle au bout.
+   BOUTON DU THÈME (components/layout/BoutonTheme.tsx) : lune ↔ soleil
+   Les deux icônes sont superposées ; celle qui part tourne et rétrécit, l'autre arrive.
    ═════════════════════════════════════════════════════════════════ */
-.perle-corde {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  translate: -50% 0;
-  transform-origin: top center;
+.theme-icone {
+  grid-area: 1 / 1;
+  transition:
+    rotate 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease;
 }
-/* Fil tressé : deux brins qui se croisent (petits chevrons) */
-.perle-fil {
-  width: 4px;
-  height: 30px;
-  background:
-    repeating-linear-gradient(45deg, var(--or) 0 1.5px, transparent 1.5px 4px),
-    repeating-linear-gradient(-45deg, var(--encre-douce) 0 1.5px, transparent 1.5px 4px);
-  border-radius: 2px;
-  opacity: 0.9;
+.theme-cachee {
+  opacity: 0;
+  rotate: -90deg;
+  scale: 0.4;
 }
-.perle {
-  width: 15px;
-  height: 15px;
-  margin-top: -1px;
-  border-radius: 999px;
-  background: radial-gradient(circle at 35% 30%, #fff8 0 2px, transparent 3px), var(--encre);
-  box-shadow: 0 2px 6px rgb(var(--ombre) / 0.35);
-  transition: background-color 300ms, box-shadow 300ms;
-}
-.perle-or {
-  background: radial-gradient(circle at 35% 30%, #fffc 0 2px, transparent 3px), var(--or);
-  box-shadow: 0 0 14px 2px rgb(217 182 119 / 0.55);
-}
-.perle-bouton:focus-visible {
-  outline-offset: -2px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Au survol, la perle se balance doucement */
-  .perle-bouton:hover .perle-corde {
-    animation: perle-balance 1.6s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  .theme-icone {
+    transition: none;
   }
-  /* On tire : la cordelette descend puis remonte avec un rebond */
-  .perle-bouton .perle-corde.perle-tiree {
-    animation: perle-tirer 520ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-}
-@keyframes perle-balance {
-  0%, 100% { rotate: -7deg; }
-  50% { rotate: 7deg; }
-}
-@keyframes perle-tirer {
-  0% { translate: -50% 0; }
-  30% { translate: -50% 9px; }
-  65% { translate: -50% -3px; }
-  100% { translate: -50% 0; }
 }
 
 /* Changement de thème : le nouveau thème apparaît dans un cercle (voir lib/theme.ts) */
@@ -366,35 +346,30 @@ html[data-intro="vue"] .chargement {
   to { opacity: 1; translate: 0 0; scale: 1; }
 }
 
-/* Indice affiché une fois : sous la perle sur téléphone (le logo est à gauche), à sa gauche sur grand écran */
-.perle-indice {
-  position: absolute;
-  top: 3.6rem;
-  right: -0.75rem;
-  white-space: nowrap;
-  border-radius: 999px;
-  background: var(--encre);
-  color: var(--fond);
-  padding: 0.35rem 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  box-shadow: 0 6px 16px rgb(var(--ombre) / 0.25);
-  pointer-events: none;
-}
-@media (min-width: 640px) {
-  .perle-indice {
-    top: 1.85rem;
-    right: 100%;
-    margin-right: 0.25rem;
-  }
-}
+
+/* Détail d'une coiffure : monte du bas sur téléphone, apparaît en douceur sur grand écran */
 @media (prefers-reduced-motion: no-preference) {
-  .perle-indice {
-    animation: perle-indice 5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  .detail-coiffure[open] {
+    animation: detail-monte 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .detail-coiffure[open]::backdrop {
+    animation: detail-fond 300ms ease-out;
+  }
+  @media (min-width: 640px) {
+    .detail-coiffure[open] {
+      animation-name: detail-apparait;
+    }
   }
 }
-@keyframes perle-indice {
-  0% { opacity: 0; translate: 8px 0; }
-  8%, 88% { opacity: 1; translate: 0 0; }
-  100% { opacity: 0; translate: 4px 0; }
+@keyframes detail-monte {
+  from { translate: 0 100%; }
+  to { translate: 0 0; }
+}
+@keyframes detail-apparait {
+  from { opacity: 0; translate: 0 24px; scale: 0.97; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes detail-fond {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
