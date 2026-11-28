@@ -85,3 +85,20 @@ Contrastes à vérifier au validateur avant de figer. Titres : une serif éléga
 - [ ] Lien Google Maps exact
 - [ ] Accord de la gérante pour publier son nom et ses photos
 - [ ] Référence vidéo pour le motion du hero
+
+## 9. Référencement Google (SEO)
+
+But : être **1er sur « Morocco Locks »** (réaliste vite) et bien placé sur « tresses Fès », « box braids Fès » (plus long, dépend des avis).
+- Métadonnées par page (titre, description, Open Graph pour l'aperçu WhatsApp), `lang="fr"`, URL canonique.
+- Données structurées JSON-LD `HairSalon` (nom, adresse, horaires, téléphone, lien Maps, avis) → fiche enrichie dans Google.
+- `sitemap.xml`, `robots.txt`, textes en HTML (pas dans les images), titres `h1`/`h2` propres, `alt` sur chaque photo.
+- Performance Lighthouse ≥ 95 sur mobile (images WebP, polices `next/font`, hero léger).
+- Après la mise en ligne : **Google Search Console** (envoi du sitemap) et **lien du site sur la fiche Google Maps** existante + Instagram/TikTok. Encourager les avis Google.
+
+## 10. Sécurité — objectif A+
+
+Vérification après déploiement : **securityheaders.com** (en-têtes), **Mozilla Observatory** (developer.mozilla.org/observatory), **SSL Labs** (ssllabs.com/ssltest).
+- En-têtes repris de zenab-glass (`next.config.ts`) : CSP, HSTS preload, nosniff, Referrer-Policy, Permissions-Policy, `frame-ancestors 'none'`, `poweredByHeader: false`.
+- Pour le **A+** : CSP **avec nonce** (via `proxy.ts`, voir la doc Next « content-security-policy ») au lieu de `'unsafe-inline'` sur les scripts.
+- Supabase : RLS + droits explicites + tests (`test:db`), clé service côté serveur seulement, anti force brute, Turnstile sur le login.
+- Revue `/security-review` de Claude Code + `npm audit` avant chaque mise en ligne.
