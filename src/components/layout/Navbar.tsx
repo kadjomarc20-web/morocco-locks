@@ -2,6 +2,7 @@ import { liensMenu } from "@/content/navigation";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "./Logo";
 import { MenuMobile } from "./MenuMobile";
+import { PerleTheme } from "./PerleTheme";
 
 export function Navbar() {
   return (
@@ -15,8 +16,10 @@ export function Navbar() {
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-1">
-          <Button href="#rendez-vous" className="px-4 whitespace-nowrap">Rendez-vous</Button>
+        <div className="flex h-full items-center gap-1 sm:gap-2">
+          <PerleTheme />
+          {/* Sur téléphone, le rendez-vous est dans le hero et dans le menu */}
+          <span className="hidden sm:block"><Button href="#rendez-vous" className="px-4 whitespace-nowrap">Rendez-vous</Button></span>
           <MenuMobile />
         </div>
       </nav>

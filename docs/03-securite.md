@@ -19,6 +19,8 @@
 | `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` | Moins d'infos qui fuient, caméra / micro / position bloqués | idem |
 | `poweredByHeader: false` | Ne dit pas qu'on utilise Next.js | idem |
 
+Le seul script écrit dans la page (`src/lib/scripts-tete.ts` : thème, intro) porte le nonce ; tout autre script injecté serait bloqué.
+
 Contrepartie du nonce : chaque page est calculée à la demande (pas de page figée). Les données, elles, restent en cache 1 h :
 le site reste rapide. `style-src` garde `'unsafe-inline'` (nécessaire aux images et animations) : les testeurs ne le pénalisent pas.
 

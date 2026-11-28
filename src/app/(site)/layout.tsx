@@ -1,5 +1,6 @@
 import { getDonneesSalon } from "@/lib/donnees";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { EcranChargement } from "@/components/motion/EcranChargement";
 import { AnnonceBanner } from "@/components/layout/AnnonceBanner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -10,6 +11,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const { infos } = await getDonneesSalon();
   return (
     <MotionProvider>
+      <EcranChargement />
       <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sur-accent">
         Aller au contenu
       </a>

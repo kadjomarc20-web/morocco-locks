@@ -3,7 +3,7 @@
 /* ═════════════════════════════════════════════════════════════════
    🎨 COULEURS DU SITE : on les change ICI, tout le site suit.
    Règle « 2 discrètes + 1 accent » (60 / 30 / 10), voir docs/03-design.md.
-   Thème sombre automatique selon le réglage du téléphone.
+   Thème sombre : la « perle » du menu, sinon le réglage du téléphone.
    ═════════════════════════════════════════════════════════════════ */
 :root {
   --fond: #fffbfa;          /* blanc cassé, 60 % */
@@ -20,8 +20,24 @@
   color-scheme: light;
 }
 
+/* Thème sombre : choisi avec la perle (data-theme, voir lib/scripts-tete.ts),
+   ou réglage du téléphone si JavaScript est coupé. */
+:root[data-theme="dark"] {
+  --fond: #1a1215;        /* prune nuit */
+  --fond-rose: #3a242c;   /* rose fumé */
+  --fond-carte: #2a1c21;
+  --encre: #f8ecef;
+  --encre-douce: #c9aeb6;
+  --accent: #f08ca8;      /* rose vif */
+  --accent-survol: #f6b3c5;
+  --sur-accent: #1a1215;
+  --or: #d9b677;
+  --ligne: #4a323a;
+  --ombre: 0 0 0;
+  color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --fond: #1a1215;        /* prune nuit */
     --fond-rose: #3a242c;   /* rose fumé */
     --fond-carte: #2a1c21;
@@ -36,6 +52,9 @@
     color-scheme: dark;
   }
 }
+
+/* Les classes « dark: » de Tailwind suivent le même choix */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --color-fond: var(--fond);
@@ -195,4 +214,127 @@ body {
 @utility animate-ouvrir-menu {
   animation: ouvrir-menu 0.3s ease-out forwards;
   transform-origin: top;
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   PERLE DU THÈME (components/layout/PerleTheme.tsx)
+   Une cordelette tressée qui pend du haut de la barre, une perle au bout.
+   ═════════════════════════════════════════════════════════════════ */
+.perle-corde {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  translate: -50% 0;
+  transform-origin: top center;
+}
+/* Fil tressé : deux brins qui se croisent (petits chevrons) */
+.perle-fil {
+  width: 4px;
+  height: 30px;
+  background:
+    repeating-linear-gradient(45deg, var(--or) 0 1.5px, transparent 1.5px 4px),
+    repeating-linear-gradient(-45deg, var(--encre-douce) 0 1.5px, transparent 1.5px 4px);
+  border-radius: 2px;
+  opacity: 0.9;
+}
+.perle {
+  width: 15px;
+  height: 15px;
+  margin-top: -1px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #fff8 0 2px, transparent 3px), var(--encre);
+  box-shadow: 0 2px 6px rgb(var(--ombre) / 0.35);
+  transition: background-color 300ms, box-shadow 300ms;
+}
+.perle-or {
+  background: radial-gradient(circle at 35% 30%, #fffc 0 2px, transparent 3px), var(--or);
+  box-shadow: 0 0 14px 2px rgb(217 182 119 / 0.55);
+}
+.perle-bouton:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Au survol, la perle se balance doucement */
+  .perle-bouton:hover .perle-corde {
+    animation: perle-balance 1.6s ease-in-out infinite;
+  }
+  /* On tire : la cordelette descend puis remonte avec un rebond */
+  .perle-bouton .perle-corde.perle-tiree {
+    animation: perle-tirer 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@keyframes perle-balance {
+  0%, 100% { rotate: -7deg; }
+  50% { rotate: 7deg; }
+}
+@keyframes perle-tirer {
+  0% { translate: -50% 0; }
+  30% { translate: -50% 9px; }
+  65% { translate: -50% -3px; }
+  100% { translate: -50% 0; }
+}
+
+/* Changement de thème : le nouveau thème apparaît dans un cercle (voir lib/theme.ts) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   ÉCRAN DE CHARGEMENT (components/motion/EcranChargement.tsx)
+   0 → 0,7 s : la tresse se dessine · 0,25 s : le nom monte · 0,8 → 1,35 s : le rideau remonte.
+   ═════════════════════════════════════════════════════════════════ */
+.chargement {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background-color: var(--fond-rose);
+  animation: chargement-rideau 550ms cubic-bezier(0.76, 0, 0.24, 1) 800ms forwards;
+}
+.chargement-tresse path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: chargement-dessin 700ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.chargement-tresse path + path {
+  animation-delay: 80ms;
+}
+.chargement-perle {
+  opacity: 0;
+  animation: chargement-apparait 250ms ease-out 600ms forwards;
+}
+.chargement-nom {
+  opacity: 0;
+  animation: chargement-monte 500ms cubic-bezier(0.22, 1, 0.36, 1) 250ms forwards;
+}
+@keyframes chargement-dessin {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes chargement-apparait {
+  to { opacity: 1; }
+}
+@keyframes chargement-monte {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+/* Le rideau remonte en s'arrondissant par le bas, puis disparaît */
+@keyframes chargement-rideau {
+  from { translate: 0 0; border-radius: 0; }
+  to { translate: 0 -100%; border-radius: 0 0 50% 50% / 0 0 18vh 18vh; visibility: hidden; }
+}
+/* Déjà vu pendant la visite, ou animations réduites : jamais affiché */
+html[data-intro="vue"] .chargement {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chargement {
+    display: none;
+  }
 }

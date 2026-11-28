@@ -17,7 +17,19 @@ un rose poudré en fond, une seule couleur forte : la framboise. Le motif « tre
 | Or (`--or`) | décor | `#B8893F` | `#D9B677` |
 
 L'accent ne sert qu'aux boutons principaux, aux prix, aux surtitres et aux liens actifs. L'or ne sert qu'aux filets et aux étoiles (jamais au texte).
-Le thème sombre suit automatiquement le réglage du téléphone.
+Le thème sombre suit le réglage du téléphone, ou le choix fait avec la **perle** (mémorisé).
+
+## Le mode sombre : la « perle à tirer »
+Au lieu de l'icône soleil / lune habituelle, une petite **cordelette tressée** pend de la barre de menu avec une **perle** au bout,
+comme le cordon d'une lampe. On la tire : la cordelette descend et rebondit, puis le nouveau thème s'étend **en cercle depuis la perle**
+(View Transitions du navigateur). La perle est d'encre le jour (« éteindre ») et devient dorée et lumineuse la nuit (« rallumer »).
+Au survol, elle se balance doucement. Au clavier ou en mouvement réduit : changement instantané.
+Le choix est appliqué avant l'affichage (script de tête avec nonce) : jamais de flash blanc.
+
+## L'écran de chargement
+Sur fond rose, la tresse du logo **se dessine trait par trait**, le nom apparaît, puis l'écran **remonte comme un rideau** en s'arrondissant (≈ 1,3 s).
+Une fois par visite seulement, passable d'un toucher, jamais affiché si le téléphone demande moins d'animations.
+Animé en CSS pur : il joue dès le premier affichage, sans attendre JavaScript. À garder court : au-delà de ~1,5 s, Google pénalise la vitesse.
 
 ### Contrastes vérifiés (WCAG)
 | Paire | Ratio | Niveau |

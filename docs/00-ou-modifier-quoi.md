@@ -24,11 +24,13 @@ Les fichiers marqués ✏️ dans leur première ligne sont faits pour être mod
 
 | Je veux changer… | Fichier |
 |---|---|
-| Les **couleurs** (thème clair et sombre) | `src/app/globals.css`, tout en haut |
+| Les **couleurs** (thème clair et sombre) | `src/app/globals.css`, tout en haut (`:root` = clair, `[data-theme="dark"]` = sombre) |
 | Les **polices** | `src/app/layout.tsx` (Fraunces pour les titres, Manrope pour le texte) |
 | L'effet du hero (fondu, zoom) | `src/components/sections/hero/reglages.ts` |
 | La longueur du scroll du hero | `src/app/globals.css` → `.story-track` (« 80svh » par chapitre) |
 | Le bouton (forme, couleurs) | `src/components/ui/Button.tsx` |
+| L'**écran de chargement** (tresse qui se dessine, rideau) | `src/components/motion/EcranChargement.tsx` + « ÉCRAN DE CHARGEMENT » dans `globals.css` (durées) |
+| La **perle du mode sombre** (cordon de lampe) | `src/components/layout/PerleTheme.tsx`, `src/lib/theme.ts` + « PERLE DU THÈME » dans `globals.css` |
 | Le bouton menu « tourbillon » (téléphone) | `src/components/layout/MenuMobile.tsx` + `toggle-btn` dans `globals.css` |
 | L'ordre des sections de l'accueil | `src/app/(site)/page.tsx` (une ligne = une section) |
 | Le logo | `src/components/layout/Logo.tsx` |

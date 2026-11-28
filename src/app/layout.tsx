@@ -4,6 +4,7 @@ import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
 import { salon } from "@/content/salon";
 import { siteUrl } from "@/lib/site";
+import { scriptTete } from "@/lib/scripts-tete";
 
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], style: ["normal", "italic"], display: "swap" });
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], display: "swap" });
@@ -28,16 +29,13 @@ export const viewport: Viewport = {
   ],
 };
 
-// Marque le document « js » avant l'affichage : le hero passe en mode scroll story sans clignoter.
-const scriptJs = "document.documentElement.classList.add('js')";
-
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  // Clé de sécurité de la visite (posée par src/proxy.ts) : autorise ce petit script, et lui seul
+  // Clé de sécurité de la visite (posée par src/proxy.ts) : autorise le script de tête, et lui seul
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang="fr" className={`${fraunces.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
-        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: scriptJs }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: scriptTete }} />
       </head>
       <body className="min-h-dvh">{children}</body>
     </html>

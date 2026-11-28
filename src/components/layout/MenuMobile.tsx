@@ -43,12 +43,17 @@ export function MenuMobile() {
       {ouvert && (
         <ul id="menu-mobile" className="animate-ouvrir-menu absolute inset-x-0 top-full border-b border-ligne bg-fond px-5 pb-4 shadow-lg">
           {liensMenu.map((l) => (
-            <li key={l.href} className="border-b border-ligne last:border-0">
+            <li key={l.href} className="border-b border-ligne">
               <a href={l.href} onClick={() => setOuvert(false)} className="flex min-h-12 items-center text-base font-semibold">
                 {l.label}
               </a>
             </li>
           ))}
+          <li className="pt-3">
+            <a href="#rendez-vous" onClick={() => setOuvert(false)} className="flex min-h-12 items-center justify-center rounded-full bg-accent font-semibold text-sur-accent">
+              Prendre rendez-vous
+            </a>
+          </li>
         </ul>
       )}
     </div>
