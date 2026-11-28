@@ -29,6 +29,7 @@ Les fichiers marqués ✏️ dans leur première ligne sont faits pour être mod
 | L'effet du hero (fondu, zoom) | `src/components/sections/hero/reglages.ts` |
 | La longueur du scroll du hero | `src/app/globals.css` → `.story-track` (« 80svh » par chapitre) |
 | Le bouton (forme, couleurs) | `src/components/ui/Button.tsx` |
+| Le bouton menu « tourbillon » (téléphone) | `src/components/layout/MenuMobile.tsx` + `toggle-btn` dans `globals.css` |
 | L'ordre des sections de l'accueil | `src/app/(site)/page.tsx` (une ligne = une section) |
 | Le logo | `src/components/layout/Logo.tsx` |
 | L'icône d'onglet | `src/app/icon.svg` |

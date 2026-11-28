@@ -165,3 +165,34 @@ body {
     }
   }
 }
+
+/* ═════════════════════════════════════════════════════════════════
+   BOUTON MENU « tourbillon » (repris de la boulangerie, comme Zenab Glass,
+   Zenith Bridge et Chez Christy) : les 3 traits tournent de 720° et deviennent une croix.
+   ═════════════════════════════════════════════════════════════════ */
+@utility toggle-btn {
+  & > span {
+    background-color: transparent !important;
+    rotate: 720deg !important;
+
+    &::before {
+      translate: 0 0 !important;
+      rotate: 45deg !important;
+    }
+    &::after {
+      translate: 0 0 !important;
+      rotate: -45deg !important;
+    }
+  }
+}
+
+/* Le menu se déplie depuis le haut avec un léger rebond */
+@keyframes ouvrir-menu {
+  0% { transform: scaleY(0); }
+  80% { transform: scaleY(1.05); }
+  100% { transform: scaleY(1); }
+}
+@utility animate-ouvrir-menu {
+  animation: ouvrir-menu 0.3s ease-out forwards;
+  transform-origin: top;
+}
