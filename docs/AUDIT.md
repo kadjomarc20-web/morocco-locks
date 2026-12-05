@@ -7,7 +7,7 @@
 | Lighthouse ordinateur | **99** / 100 / 100 / 100 |
 | axe-core (accueil, boutique, admin × clair/sombre) | **0** |
 
-Corrigé pendant l'audit : numéros du tableau des prix en rose trop clair pour du petit texte (4,36:1 → framboise), nom accessible du badge tournant, bande Instagram défilante non atteignable au clavier, noms longs du tableau des prix qui débordaient, pastille « Noir » invisible en thème sombre.
+Corrigé pendant l'audit (repéré en vidéo et par un contrôle de largeur sur iPhone SE, iPhone 13, Pixel 7, iPad Mini) : sur téléphone, les pastilles de couleur étaient sous l'image (on ne voyait pas les tresses changer) → image plus basse et pastilles sur une ligne qui défile ; cette ligne élargissait la page (débordement horizontal, 560 px au lieu de 390) → colonne bloquée (`minmax(0,1fr)`) ; sur tablette, la barre de menu (5 liens) débordait → menu tourbillon jusqu'aux grands écrans. Aussi : numéros du tableau des prix en rose trop clair pour du petit texte (4,36:1 → framboise), nom accessible du badge tournant, bande Instagram défilante non atteignable au clavier, noms longs du tableau des prix qui débordaient, pastille « Noir » invisible en thème sombre.
 Remarque : la page est plus longue (14 sections) ; le LCP mobile reste dominé par l'écran de chargement à la 1ʳᵉ visite.
 
 ## Mise à jour (après les retours : hero plein écran, galerie 2 par ligne, lune / soleil)

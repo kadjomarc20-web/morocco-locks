@@ -9,7 +9,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-ligne/70 bg-fond/85 backdrop-blur-md">
       <nav aria-label="Navigation principale" className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
         <Logo />
-        <ul className="hidden items-center gap-1 text-sm font-semibold md:flex">
+        <ul className="hidden items-center gap-1 text-sm font-semibold lg:flex">
           {liensMenu.map((l) => (
             <li key={l.href}>
               <a href={l.href} className="inline-flex min-h-11 items-center rounded-full px-3 transition-colors hover:text-accent">{l.label}</a>
