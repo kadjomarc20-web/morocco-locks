@@ -14,6 +14,7 @@ Tout ce qui est provisoire est marqué `[À compléter]` dans le code (`grep -rn
 - [ ] **Accord de la gérante** pour publier son nom, ses photos et celles des clientes
 
 ## Photos
+- [x] Photos de démonstration Unsplash en place (32), crédits sur `/credits` — à remplacer par celles du salon
 - [ ] 4 photos pour le **hero** (**paysage**, plein écran, ≈ 1800 px de large, sujet plutôt au centre), 9 pour les **coiffures**, 4 pour les **produits** → `photos-brutes/` puis `npm run photos` (voir `00-ou-modifier-quoi.md`)
 - [ ] **Logo** (si elle en a un) → `src/components/layout/Logo.tsx`
 - Conseils : lumière du jour, fond simple, coiffure de dos ou de trois quarts, toujours avec l'accord de la cliente.

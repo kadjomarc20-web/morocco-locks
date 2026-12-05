@@ -7,7 +7,6 @@ export function BadgeTournant() {
   return (
     <a
       href="#coiffures"
-      aria-label="Nouveaux modèles : voir la galerie"
       className="badge-tournant absolute top-16 right-5 z-20 grid size-24 place-items-center md:top-auto md:right-8 md:bottom-28 md:size-36"
     >
       <svg viewBox="0 0 120 120" aria-hidden className="badge-texte absolute inset-0 size-full">
@@ -19,10 +18,11 @@ export function BadgeTournant() {
           <textPath href="#badge-cercle">{texte}</textPath>
         </text>
       </svg>
-      <span aria-hidden className="grid size-[58%] place-items-center rounded-full bg-[#f2b5c2] text-center font-display text-sm leading-none text-[#3b2621] uppercase md:text-xl">
+      <span className="grid size-[58%] place-items-center rounded-full bg-[#f2b5c2] text-center font-display text-sm leading-none text-[#3b2621] uppercase md:text-xl">
         Nouveaux
         <br />
         modèles
+        <span className="sr-only"> : voir la galerie</span>
       </span>
     </a>
   );

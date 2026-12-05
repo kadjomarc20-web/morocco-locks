@@ -42,7 +42,7 @@ export function Footer({ infos }: { infos: Infos }) {
       </Container>
       <Container className="mt-12 flex flex-wrap justify-between gap-2 border-t border-ligne pt-6 text-xs text-encre-douce">
         <p>© {new Date().getFullYear()} {salon.nom} · {salon.ville}</p>
-        <p>Fait avec soin à Fès</p>
+        <p>Fait avec soin à Fès · <a href="/credits" className="underline underline-offset-4 hover:text-accent">Crédits photos</a></p>
       </Container>
     </footer>
   );

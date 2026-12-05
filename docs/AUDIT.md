@@ -1,5 +1,13 @@
 # Audit — 29 novembre 2026
 
+## Mise à jour : vraies photos (Unsplash)
+| Mesure | Résultat |
+|---|---|
+| Lighthouse mobile (3 passages) | **86 – 92** / 100 / 100 / 100 (LCP 2,8 – 3,0 s ; page ≈ 460 Ko) |
+| Lighthouse ordinateur | **99** / 100 / 100 / 100 |
+| axe-core | **0** |
+Corrigé : nom accessible du badge tournant (le texte visible « Nouveaux modèles » est maintenant dans le nom). Un passage isolé à 59 (machine chargée) n'a pas été reproduit.
+
 ## Mise à jour du 5 décembre (inspiration LUXE / Amorella + sélecteur de couleur)
 | Mesure | Résultat |
 |---|---|

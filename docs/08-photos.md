@@ -1,5 +1,11 @@
 # Les photos du site : la liste à télécharger
 
+> **Décembre 2026 :** les 32 emplacements sont remplis avec des **photos Unsplash** choisies par Claude
+> (licence gratuite, utilisable en ligne). Les photographes sont crédités sur la page `/credits`
+> (lien en bas du site, liste dans `src/content/credits-photos.ts`). Les originaux sont dans `photos-brutes/`
+> (non versionné). À remplacer au fur et à mesure par les vraies photos du salon, avec les mêmes noms.
+> Seul l'**avant / après** reste provisoire (ce ne sont pas les mêmes personnes avant et après).
+
 Pour montrer le site à la gérante avec de **belles photos de tresses**, en attendant les siennes.
 
 ## ⚠️ À savoir avant de télécharger
