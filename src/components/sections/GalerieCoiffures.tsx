@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { CATEGORIES, type CategorieId } from "@/content/categories";
 import type { Coiffure } from "@/types/salon";
 import { cn } from "@/lib/cn";
@@ -9,10 +9,18 @@ import { DetailCoiffure } from "@/components/cartes/DetailCoiffure";
 
 type Filtre = "tout" | CategorieId;
 
+/** Envoyé par les cartes « Nos prestations » pour ouvrir la galerie sur une catégorie. */
+export const EVENEMENT_FILTRE = "filtre-coiffures";
+
 /** Filtres Tout / Femmes / Hommes / Mèches + grille (2 par ligne sur téléphone) + détail au toucher. */
 export function GalerieCoiffures({ coiffures, whatsapp }: { coiffures: Coiffure[]; whatsapp: string }) {
   const [filtre, setFiltre] = useState<Filtre>("tout");
   const [ouverte, setOuverte] = useState<Coiffure | null>(null);
+  useEffect(() => {
+    const ecouter = (e: Event) => setFiltre((e as CustomEvent<Filtre>).detail);
+    window.addEventListener(EVENEMENT_FILTRE, ecouter);
+    return () => window.removeEventListener(EVENEMENT_FILTRE, ecouter);
+  }, []);
   const filtres = [{ id: "tout" as const, court: "Tout" }, ...CATEGORIES.filter((c) => coiffures.some((x) => x.categorie === c.id))];
   const liste = filtre === "tout" ? coiffures : coiffures.filter((c) => c.categorie === filtre);
 

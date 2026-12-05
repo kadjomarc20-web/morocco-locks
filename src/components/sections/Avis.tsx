@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion/Reveal";
 
 export function Avis() {
   return (
-    <Section id="avis" surtitre={avis.surtitre} titre={avis.titre} rose>
+    <Section id="avis" surtitre={avis.surtitre} titre={avis.titre} accent={avis.accent} ton="espresso">
       {!avis.verifies && (
         <p className="mb-6 inline-flex rounded-full border border-dashed border-accent px-4 py-1.5 text-sm font-semibold text-accent">
           Exemples d&apos;avis, à remplacer par de vrais avis clients

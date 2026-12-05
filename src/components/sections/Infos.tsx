@@ -13,7 +13,7 @@ import { StatutOuverture } from "@/components/layout/StatutOuverture";
 export function Infos({ infos }: { infos: InfosSalon }) {
   const recherche = encodeURIComponent(`${salon.nom} ${salon.ville}`);
   return (
-    <Section id="infos" surtitre={textesInfos.surtitre} titre={textesInfos.titre} rose>
+    <Section id="infos" {...textesInfos} ton="rose">
       <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr]">
         <div className="rounded-[1.5rem] bg-fond-carte p-6 ombre-douce md:p-8">
           <StatutOuverture />

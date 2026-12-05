@@ -4,45 +4,41 @@
 Douceur, soin, féminin sans être mièvre (le salon coiffe aussi les hommes). Beaucoup d'air, des coins arrondis comme des boucles,
 un rose poudré en fond, une seule couleur forte : la framboise. Le motif « tresse » (logo, petits points en fond) rappelle le métier.
 
-## Couleurs (skill mariage-des-couleurs : 2 discrètes + 1 accent, 60 / 30 / 10)
+## Inspiration (décembre 2026)
+Deux modèles de salons envoyés comme inspiration (« LUXE », « Amorella ») : on a repris les **idées**, pas leurs designs.
+Grands titres hauts et serrés avec une 2e ligne rose, étiquettes en pastille ✦, cartes photo avec le mot en très grand,
+badge rond qui tourne, avant / après à glisser, bande Instagram, sections en **blocs de couleur** (crème → rose → espresso),
+tableau des prix, carte « Pas sûr(e) de quoi choisir ? ». Plus le sélecteur de couleur vu dans une vidéo de site de vernis.
 
-| Rôle | Part | Clair | Sombre |
-|---|---|---|---|
-| Fond (`--fond`) | 60 % | Blanc cassé `#FFFBFA` | Prune nuit `#1A1215` |
-| Rose (`--fond-rose`) | 30 % | Rose poudré `#F6D6DC` | Rose fumé `#3A242C` |
-| Cartes (`--fond-carte`) | — | Blanc `#FFFFFF` | `#2A1C21` |
-| Texte (`--encre`) | — | Encre prune `#2B1A20` | Ivoire rosé `#F8ECEF` |
-| Texte secondaire (`--encre-douce`) | — | `#6B4E57` | `#C9AEB6` |
-| Accent (`--accent`) | 10 % | Framboise `#9E2A4B` | Rose vif `#F08CA8` |
-| Or (`--or`) | décor | `#B8893F` | `#D9B677` |
+## Couleurs (2 discrètes + 1 accent, 60 / 30 / 10, + l'espresso pour les blocs foncés)
 
-L'accent ne sert qu'aux boutons principaux, aux prix, aux surtitres et aux liens actifs. L'or ne sert qu'aux filets et aux étoiles (jamais au texte).
-Le thème sombre suit le réglage du téléphone, ou le choix fait avec le bouton **lune / soleil** (mémorisé).
+| Rôle | Clair | Sombre |
+|---|---|---|
+| Fond (`--fond`) | Crème `#FBF3EF` | Prune nuit `#1A1215` |
+| Rose (`--fond-rose`) | Rose poudré `#F2D3D6` | Rose fumé `#3A242C` |
+| Texte (`--encre`) | Brun espresso `#3B2621` | Ivoire rosé `#F8ECEF` |
+| Texte secondaire | `#6E5650` | `#C9AEB6` |
+| Accent (`--accent`) : boutons, prix | Framboise `#9E2A4B` | Rose vif `#F08CA8` |
+| 2e ligne rose des grands titres (`--rose-titre`) | `#B85C72` (grands titres seulement) | `#F2B5C2` |
+| Blocs foncés (`--espresso`) | `#3B2621` | `#2E201C` |
+| Or (`--or`) : étoiles, filets | `#B8893F` | `#D9B677` |
 
-## Le mode sombre : lune / soleil
-Le bouton du menu montre une **petite lune** le jour et un **petit soleil** la nuit (icônes Lucide, comme dans les autres projets).
-Les deux icônes se croisent en tournant, et le nouveau thème s'étend **en cercle depuis le bouton** (View Transitions du navigateur).
-Au clavier ou en mouvement réduit : changement instantané. Le choix est mémorisé et appliqué avant l'affichage (pas de flash blanc).
-(Une version « perle à tirer » a été essayée puis remplacée à la demande.)
-
-## L'écran de chargement
-Sur fond rose, la tresse du logo **se dessine trait par trait**, le nom apparaît, puis l'écran **remonte comme un rideau** en s'arrondissant (≈ 1,1 s).
-Une fois par visite seulement, passable d'un toucher, jamais affiché si le téléphone demande moins d'animations.
-Animé en CSS pur : il joue dès le premier affichage, sans attendre JavaScript. À garder court : au-delà de ~1,5 s, Google pénalise la vitesse.
+Dans un bloc espresso (classe `ton-espresso`), les couleurs se réajustent toutes seules (texte crème, accent rose clair).
 
 ### Contrastes vérifiés (WCAG)
-| Paire | Ratio | Niveau |
-|---|---|---|
-| Texte / fond (clair) | 16,1 | AAA |
-| Texte secondaire / fond rose (clair) | 5,5 | AA |
-| Framboise / fond (clair) | 7,1 | AAA |
-| Blanc sur bouton framboise | 7,3 | AAA |
-| Texte / fond (sombre) | 16,0 | AAA |
-| Rose vif / fond (sombre) | 7,9 | AAA |
-| Fond sur bouton rose vif (sombre) | 7,9 | AAA |
+| Paire | Ratio |
+|---|---|
+| Espresso sur crème | 12,9 (AAA) |
+| Texte secondaire sur rose | 4,8 (AA) |
+| Framboise sur crème | 6,6 (AA) |
+| Rose des titres `#B85C72` sur crème (grands titres uniquement) | 4,0 (AA grand texte) |
+| Crème sur espresso | 12,9 (AAA) |
+| Rose clair sur espresso | 8,2 (AAA) |
+| Texte sombre / rose vif (thème sombre) | 16 / 10,7 (AAA) |
 
 ## Polices
-- **Fraunces** (titres) : une serif douce, avec un bel italique (« *Locks* »).
+- **Anton** (grands titres) : haute et serrée, toujours en majuscules (inspiration « LUXE »).
+- **Fraunces** (logo, citations des avis) : une serif douce, avec un bel italique (« *Locks* »).
 - **Manrope** (texte) : lisible sur téléphone.
 Chargées par `next/font` : hébergées sur le site lui-même, pas d'appel à Google pour les visiteurs.
 
@@ -53,6 +49,9 @@ Chargées par `next/font` : hébergées sur le site lui-même, pas d'appel à Go
 | Sections | Titre et cartes apparaissent en glissant | `components/motion/Reveal.tsx` |
 | Galerie | 2 cartes par ligne sur téléphone ; elles réapparaissent en cascade au changement de filtre. Toucher une carte ouvre le détail (panneau qui monte du bas, le geste « retour » le ferme) | `GalerieCoiffures.tsx`, `DetailCoiffure.tsx` |
 | Cartes | Zoom léger de la photo au survol | `CarteCoiffure.tsx` |
+| Badge du hero | Texte en cercle qui tourne lentement (plus vite au survol) | `BadgeTournant.tsx` + globals.css « BADGE » |
+| Couleurs | Les tresses changent de couleur en fondu, un reflet balaie la scène, le nom monte | `components/couleurs/` + globals.css « COULEURS » |
+| Avant / après | Barre à glisser (doigt, souris, flèches du clavier) | `ComparateurAvantApres.tsx` |
 
 Toutes les animations sont coupées si le téléphone demande de « réduire les animations ». Sans JavaScript, le hero devient une simple liste lisible.
 Le hero n'utilise **aucun rendu React pendant le scroll** (styles écrits directement, une fois par image) : fluide même sur un petit téléphone.

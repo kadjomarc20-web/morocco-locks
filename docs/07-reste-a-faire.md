@@ -18,6 +18,13 @@ Tout ce qui est provisoire est marqué `[À compléter]` dans le code (`grep -rn
 - [ ] **Logo** (si elle en a un) → `src/components/layout/Logo.tsx`
 - Conseils : lumière du jour, fond simple, coiffure de dos ou de trois quarts, toujours avec l'accord de la cliente.
 
+## Pour les nouvelles sections
+- [ ] **Couleurs de mèches** vendues : nom, référence, prix → `src/content/couleurs.ts`
+- [ ] **Photos pour « Essayez une couleur »** : la même tête tressée, même angle, même lumière, **une photo par couleur** → champ `photo` dans `content/couleurs.ts`
+- [ ] **2 ou 3 paires avant / après** (même angle) → `public/images/avant-apres/` + `content/avant-apres.ts`
+- [ ] **5 photos Instagram** récentes + **lien du compte** (admin → Infos) pour afficher le bouton « Suivre »
+- [ ] **Prix réels** des coiffures (admin) : le tableau des tarifs se met à jour tout seul
+
 ## Motion design du hero
 - [ ] Choisir la vidéo de référence (YouTube / Pinterest). La structure actuelle (scène fixe, photos en fondu + zoom, textes qui changent) s'adapte facilement.
 

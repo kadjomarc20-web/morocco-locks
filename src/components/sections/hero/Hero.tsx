@@ -4,6 +4,7 @@ import { salon } from "@/content/salon";
 import { Button } from "@/components/ui/Button";
 import { StatutOuverture } from "@/components/layout/StatutOuverture";
 import { HeroStory } from "./HeroStory";
+import { BadgeTournant } from "./BadgeTournant";
 
 /** Section d'accueil plein écran : titre principal (pour Google) + chapitres photo/texte qui défilent au scroll. */
 export function Hero() {
@@ -11,6 +12,7 @@ export function Hero() {
     <section aria-labelledby="hero-titre" className="relative overflow-x-clip">
       <HeroStory
         chapitres={chapitresHero}
+        badge={<BadgeTournant />}
         entete={
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <h1 id="hero-titre" className="text-sm font-semibold text-[#fffbfa]/90">

@@ -66,3 +66,10 @@ for (const [dossier, noms] of Object.entries(lots)) {
   }
   console.log(`${dossier} : ${noms.length} visuels`);
 }
+
+// Avant / après : l'« avant » provisoire = le visuel de la coiffure en gris, un peu flou
+mkdirSync("public/images/avant-apres", { recursive: true });
+for (const [i, nom] of ["knotless", "locks", "fulani"].entries()) {
+  await sharp(`public/images/coiffures/${nom}.webp`).greyscale().blur(6).modulate({ brightness: 1.05 }).webp({ quality: 75 }).toFile(`public/images/avant-apres/avant-${i + 1}.webp`);
+}
+console.log("avant-apres : 3 visuels");

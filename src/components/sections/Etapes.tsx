@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 
 export function Etapes() {
   return (
-    <Section id="etapes" surtitre={etapes.surtitre} titre={etapes.titre} rose>
+    <Section id="etapes" surtitre={etapes.surtitre} titre={etapes.titre} accent={etapes.accent}>
       <ol className="grid gap-6 md:grid-cols-3">
         {etapes.liste.map((e, i) => (
           <li key={e.titre}>

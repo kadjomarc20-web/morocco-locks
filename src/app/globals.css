@@ -6,31 +6,35 @@
    Thème sombre : le bouton lune / soleil du menu, sinon le réglage du téléphone.
    ═════════════════════════════════════════════════════════════════ */
 :root {
-  --fond: #fffbfa;          /* blanc cassé, 60 % */
-  --fond-rose: #f6d6dc;     /* rose poudré, 30 % */
+  --fond: #fbf3ef;          /* crème, 60 % */
+  --fond-rose: #f2d3d6;     /* rose poudré, 30 % */
   --fond-carte: #ffffff;    /* cartes, fenêtres */
-  --encre: #2b1a20;         /* texte principal */
-  --encre-douce: #6b4e57;   /* texte secondaire */
-  --accent: #9e2a4b;        /* framboise profonde, 10 % : boutons, liens */
+  --encre: #3b2621;         /* brun espresso : texte, titres */
+  --encre-douce: #6e5650;   /* texte secondaire */
+  --accent: #9e2a4b;        /* framboise, 10 % : boutons, liens, prix */
   --accent-survol: #7f1f3b;
   --sur-accent: #ffffff;    /* texte sur bouton */
-  --or: #b8893f;            /* filets décoratifs uniquement (jamais de texte) */
-  --ligne: #ecd3d9;
-  --ombre: 43 26 32;
+  --rose-titre: #b85c72;    /* 2e ligne rose des GRANDS titres uniquement (contraste 4:1) */
+  --espresso: #3b2621;      /* fond des blocs foncés */
+  --or: #b8893f;            /* filets, étoiles, étincelles (jamais de texte) */
+  --ligne: #ead5d3;
+  --ombre: 59 38 33;
   color-scheme: light;
 }
 
 /* Thème sombre : choisi avec le bouton lune / soleil (data-theme, voir lib/scripts-tete.ts),
    ou réglage du téléphone si JavaScript est coupé. */
 :root[data-theme="dark"] {
-  --fond: #1a1215;        /* prune nuit */
-  --fond-rose: #3a242c;   /* rose fumé */
+  --fond: #1a1215;          /* prune nuit */
+  --fond-rose: #3a242c;     /* rose fumé */
   --fond-carte: #2a1c21;
   --encre: #f8ecef;
   --encre-douce: #c9aeb6;
-  --accent: #f08ca8;      /* rose vif */
+  --accent: #f08ca8;        /* rose vif */
   --accent-survol: #f6b3c5;
   --sur-accent: #1a1215;
+  --rose-titre: #f2b5c2;
+  --espresso: #2e201c;
   --or: #d9b677;
   --ligne: #4a323a;
   --ombre: 0 0 0;
@@ -38,19 +42,38 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --fond: #1a1215;        /* prune nuit */
-    --fond-rose: #3a242c;   /* rose fumé */
+    --fond: #1a1215;
+    --fond-rose: #3a242c;
     --fond-carte: #2a1c21;
     --encre: #f8ecef;
     --encre-douce: #c9aeb6;
-    --accent: #f08ca8;      /* rose vif */
+    --accent: #f08ca8;
     --accent-survol: #f6b3c5;
     --sur-accent: #1a1215;
+    --rose-titre: #f2b5c2;
+    --espresso: #2e201c;
     --or: #d9b677;
     --ligne: #4a323a;
     --ombre: 0 0 0;
     color-scheme: dark;
   }
+}
+
+/* Bloc foncé (sections « espresso », pied de page) : les couleurs se réajustent à l'intérieur,
+   les composants n'ont rien à savoir. Clair : espresso ; sombre : espresso plus profond. */
+.ton-espresso {
+  --fond: var(--espresso);
+  --fond-carte: #4a332d;
+  --encre: #fbf3ef;
+  --encre-douce: #d9c3be;
+  --accent: #f2b5c2;
+  --accent-survol: #f8d0d8;
+  --sur-accent: #3b2621;
+  --rose-titre: #f2b5c2;
+  --ligne: #5a423b;
+  --ombre: 0 0 0;
+  background-color: var(--espresso);
+  color: var(--encre);
 }
 
 /* Les classes « dark: » de Tailwind suivent le même choix */
@@ -67,7 +90,10 @@
   --color-sur-accent: var(--sur-accent);
   --color-or: var(--or);
   --color-ligne: var(--ligne);
+  --color-rose-titre: var(--rose-titre);
+  --color-espresso: var(--espresso);
   --font-titre: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
 }
 
@@ -372,4 +398,60 @@ html[data-intro="vue"] .chargement {
 @keyframes detail-fond {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   COULEURS : sélecteur « Essayez » (components/couleurs/)
+   ═════════════════════════════════════════════════════════════════ */
+.couleur-scene {
+  background: color-mix(in oklab, var(--m-teinte) 22%, var(--fond-carte));
+  transition: background-color 600ms ease, background 600ms ease;
+}
+.couleur-tresses polyline,
+.couleur-tresses stop,
+.couleur-tresses circle {
+  transition: stroke 600ms ease, stop-color 600ms ease, fill 600ms ease;
+}
+.meche-stop-teinte { stop-color: var(--m-teinte); }
+.meche-stop-fin { stop-color: var(--m-fin); }
+.meche-stop-ombre { stop-color: var(--m-ombre); }
+.meche-stop-fin-ombre { stop-color: color-mix(in oklab, var(--m-fin) 70%, black); }
+.meche-racine { fill: color-mix(in oklab, var(--m-ombre) 85%, black); }
+.meche-perle { fill: var(--or); }
+.couleur-reflet {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  translate: -100% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .couleur-reflet {
+    animation: couleur-reflet 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .couleur-nom,
+  .couleur-photo {
+    animation: couleur-nom 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@keyframes couleur-reflet {
+  from { translate: -100% 0; }
+  to { translate: 100% 0; }
+}
+@keyframes couleur-nom {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* BADGE rond qui tourne (hero) */
+@media (prefers-reduced-motion: no-preference) {
+  .badge-texte {
+    animation: badge-tourne 14s linear infinite;
+  }
+  .badge-tournant:hover .badge-texte {
+    animation-duration: 5s;
+  }
+}
+@keyframes badge-tourne {
+  to { rotate: 360deg; }
 }

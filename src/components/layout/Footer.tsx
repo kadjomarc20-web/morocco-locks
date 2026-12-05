@@ -8,7 +8,7 @@ import { Logo } from "./Logo";
 
 export function Footer({ infos }: { infos: Infos }) {
   return (
-    <footer className="border-t border-ligne bg-fond pt-14 pb-24 text-sm md:pb-12">
+    <footer className="ton-espresso pt-14 pb-24 text-sm md:pb-12">
       <Container className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo />

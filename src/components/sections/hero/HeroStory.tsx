@@ -24,7 +24,7 @@ const placements: Record<ChapitreHero["placement"], string> = {
  * directement (fluide même sur un petit téléphone). Sans JS / mouvement réduit : une carte
  * photo par chapitre, les unes sous les autres (CSS, globals.css → « HERO »).
  */
-export function HeroStory({ chapitres, entete, actions }: { chapitres: ChapitreHero[]; entete: React.ReactNode; actions: React.ReactNode }) {
+export function HeroStory({ chapitres, entete, actions, badge }: { chapitres: ChapitreHero[]; entete: React.ReactNode; actions: React.ReactNode; badge?: React.ReactNode }) {
   const piste = useRef<HTMLDivElement>(null);
   const images = useRef<(HTMLDivElement | null)[]>([]);
   const textes = useRef<(HTMLLIElement | null)[]>([]);
@@ -71,6 +71,7 @@ export function HeroStory({ chapitres, entete, actions }: { chapitres: ChapitreH
         </div>
 
         <div className="relative z-10 mx-auto flex h-full w-full max-w-6xl flex-col px-5 py-5 md:px-8 md:py-10">
+          {badge}
           {entete}
           <ol className="story-texts relative mt-4 flex-1">
             {chapitres.map((c, i) => (
@@ -82,7 +83,10 @@ export function HeroStory({ chapitres, entete, actions }: { chapitres: ChapitreH
                 </span>
                 <div className="relative max-w-xl">
                   <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#f6b3c5]">{c.surtitre}</p>
-                  <p className="mt-3 font-titre text-[2.1rem] leading-[1.05] font-medium text-balance text-[#fffbfa] sm:text-5xl lg:text-7xl">{c.titre}</p>
+                  <p className="mt-3 font-display text-[3.1rem] leading-[0.92] uppercase text-[#fffbfa] sm:text-7xl lg:text-8xl">
+                    {c.titre}
+                    <span className="block text-[#f2b5c2]">{c.accent}</span>
+                  </p>
                   <p className={cn("mt-3 max-w-md text-base text-[#fffbfa]/85 text-pretty sm:text-lg lg:mt-5", c.placement === "droite" && "lg:ml-auto", c.placement === "centre" && "lg:mx-auto")}>{c.texte}</p>
                 </div>
               </li>

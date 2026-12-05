@@ -5,7 +5,7 @@ import { GalerieCoiffures } from "./GalerieCoiffures";
 
 export function Coiffures({ coiffures, whatsapp }: { coiffures: Coiffure[]; whatsapp: string }) {
   return (
-    <Section id="coiffures" {...textesCoiffures}>
+    <Section id="coiffures" {...textesCoiffures} ton="rose">
       <GalerieCoiffures coiffures={coiffures} whatsapp={whatsapp} />
     </Section>
   );

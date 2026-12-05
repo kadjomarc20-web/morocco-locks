@@ -1,5 +1,15 @@
 # Audit — 29 novembre 2026
 
+## Mise à jour du 5 décembre (inspiration LUXE / Amorella + sélecteur de couleur)
+| Mesure | Résultat |
+|---|---|
+| Lighthouse mobile | **89 – 93** / 100 / 100 / 100 (LCP 3,0 – 3,4 s, CLS 0) |
+| Lighthouse ordinateur | **99** / 100 / 100 / 100 |
+| axe-core (accueil, boutique, admin × clair/sombre) | **0** |
+
+Corrigé pendant l'audit : numéros du tableau des prix en rose trop clair pour du petit texte (4,36:1 → framboise), nom accessible du badge tournant, bande Instagram défilante non atteignable au clavier, noms longs du tableau des prix qui débordaient, pastille « Noir » invisible en thème sombre.
+Remarque : la page est plus longue (14 sections) ; le LCP mobile reste dominé par l'écran de chargement à la 1ʳᵉ visite.
+
 ## Mise à jour (après les retours : hero plein écran, galerie 2 par ligne, lune / soleil)
 | Mesure | Résultat |
 |---|---|

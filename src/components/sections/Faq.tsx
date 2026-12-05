@@ -5,7 +5,7 @@ import { Section } from "@/components/ui/Section";
 /** Questions fréquentes : balises <details> natives (accessibles, sans JavaScript). */
 export function Faq() {
   return (
-    <Section id="faq" surtitre={faq.surtitre} titre={faq.titre}>
+    <Section id="faq" surtitre={faq.surtitre} titre={faq.titre} accent={faq.accent}>
       <div className="max-w-3xl divide-y divide-ligne border-y border-ligne">
         {faq.liste.map(({ q, r }) => (
           <details key={q} className="group">
