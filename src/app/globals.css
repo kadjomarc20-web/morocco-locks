@@ -412,3 +412,13 @@ html[data-intro="vue"] .chargement {
 @keyframes badge-tourne {
   to { rotate: 360deg; }
 }
+
+/* CARROUSEL qui défile tout seul (components/sections/CartesPrestations.tsx) :
+   barre de défilement cachée, bords fondus pour montrer que ça continue */
+.carrousel-auto {
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+.carrousel-auto::-webkit-scrollbar {
+  display: none;
+}

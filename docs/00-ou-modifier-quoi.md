@@ -37,6 +37,7 @@ Les fichiers marqués ✏️ dans leur première ligne sont faits pour être mod
 | Le bouton menu « tourbillon » (téléphone) | `src/components/layout/MenuMobile.tsx` + `toggle-btn` dans `globals.css` |
 | L'ordre des sections de l'accueil | `src/app/(site)/page.tsx` (une ligne = une section) |
 | Le fond d'une section (crème / rose / espresso) | prop `ton` de la section dans son composant (`src/components/sections/…`) |
+| La **vitesse du carrousel** des cartes Femmes / Hommes / Mèches | `src/components/sections/CartesPrestations.tsx` → `VITESSE` (petit = plus lent) |
 | Le badge rond qui tourne (hero) | `src/components/sections/hero/BadgeTournant.tsx` |
 | Le logo | `src/components/layout/Logo.tsx` |
 | L'icône d'onglet | `src/app/icon.svg` |

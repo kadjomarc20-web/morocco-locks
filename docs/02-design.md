@@ -49,6 +49,7 @@ Chargées par `next/font` : hébergées sur le site lui-même, pas d'appel à Go
 | Sections | Titre et cartes apparaissent en glissant | `components/motion/Reveal.tsx` |
 | Galerie | 2 cartes par ligne sur téléphone ; elles réapparaissent en cascade au changement de filtre. Toucher une carte ouvre le détail (panneau qui monte du bas, le geste « retour » le ferme) | `GalerieCoiffures.tsx`, `DetailCoiffure.tsx` |
 | Cartes | Zoom léger de la photo au survol | `CarteCoiffure.tsx` |
+| Cartes « Nos prestations » | Carrousel qui défile doucement en boucle (28 px/s), pause au survol, au toucher ou avec le bouton ⏸, flèches ; arrêté si « réduire les animations » | `CartesPrestations.tsx`, `hooks/useDefilementAuto.ts` |
 | Badge du hero | Texte en cercle qui tourne lentement (plus vite au survol) | `BadgeTournant.tsx` + globals.css « BADGE » |
 | Avant / après | Barre à glisser (doigt, souris, flèches du clavier) | `ComparateurAvantApres.tsx` |
 
