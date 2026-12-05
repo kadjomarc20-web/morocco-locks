@@ -5,7 +5,6 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Hero } from "@/components/sections/hero/Hero";
 import { Prestations } from "@/components/sections/Prestations";
 import { Coiffures } from "@/components/sections/Coiffures";
-import { Couleurs } from "@/components/sections/Couleurs";
 import { AvantApres } from "@/components/sections/AvantApres";
 import { Etapes } from "@/components/sections/Etapes";
 import { Tarifs } from "@/components/sections/Tarifs";
@@ -32,7 +31,6 @@ export default async function Accueil() {
       <Hero />
       <Prestations />
       <Coiffures coiffures={coiffures} whatsapp={infos.whatsapp} />
-      <Couleurs whatsapp={infos.whatsapp} />
       <AvantApres />
       <Etapes />
       <Tarifs coiffures={coiffures} whatsapp={infos.whatsapp} />

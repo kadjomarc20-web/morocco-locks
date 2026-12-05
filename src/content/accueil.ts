@@ -21,13 +21,6 @@ export const textesCoiffures = {
   intro: "Ce ne sont que des exemples : vous avez un modèle en tête ? Montrez-le-moi, on en parle ensemble.",
 };
 
-export const textesCouleurs = {
-  surtitre: "Essayez",
-  titre: "Une couleur,",
-  accent: "votre style.",
-  intro: "Touchez une couleur de mèches et voyez le rendu. Toutes sont disponibles au salon.",
-};
-
 export const textesAvantApres = {
   surtitre: "Avant & après",
   titre: "La différence",

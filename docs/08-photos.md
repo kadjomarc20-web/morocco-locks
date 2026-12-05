@@ -77,7 +77,3 @@ Astuce : sur Pinterest, beaucoup d'images « before / after » sont déjà côte
 | Nom | Rechercher |
 |---|---|
 | `conseil.jpg` | `braider hands braiding hair`, `hairstylist braiding` |
-
-### Et le sélecteur « Essayez une couleur » ?
-On **garde le dessin** pour l'instant : il faut la même tête dans chaque couleur, introuvable sur Pinterest.
-Ce sera la séance photo avec la gérante (voir `07-reste-a-faire.md`).

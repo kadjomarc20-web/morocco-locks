@@ -1,5 +1,8 @@
 # Audit — 29 novembre 2026
 
+## Mise à jour : sélecteur de couleur retiré
+Section « Essayez une couleur » supprimée à la demande (jugée inutile et peu cohérente avec le reste). Lien du menu remplacé par « Avant / après ».
+
 ## Mise à jour : vraies photos (Unsplash)
 | Mesure | Résultat |
 |---|---|

@@ -2,7 +2,7 @@
 
 export const liensMenu = [
   { href: "/#coiffures", label: "Coiffures" },
-  { href: "/#couleurs", label: "Couleurs" },
+  { href: "/#avant-apres", label: "Avant / après" },
   { href: "/#tarifs", label: "Tarifs" },
   { href: "/boutique", label: "Boutique" },
   { href: "/#infos", label: "Venir" },

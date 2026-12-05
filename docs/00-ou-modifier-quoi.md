@@ -12,7 +12,6 @@ Les fichiers marqués ✏️ dans leur première ligne sont faits pour être mod
 | La position GPS (pour Google) | `src/content/salon.ts` → `geo` |
 | Les textes du **hero** (les 4 chapitres qui défilent) et **où le texte se pose** sur la photo (`placement`) | `src/content/hero.ts` |
 | Les titres des sections (grand titre + 2e ligne rose `accent`), les **cartes Femmes / Hommes / Mèches**, les **étapes**, les **avis**, les photos **Instagram**, la **FAQ** | `src/content/accueil.ts` |
-| Les **couleurs de mèches** du sélecteur « Essayez » (nom, réf., prix, teinte, photo) | `src/content/couleurs.ts` |
 | Les paires **avant / après** | `src/content/avant-apres.ts` (photos dans `public/images/avant-apres/`) |
 | Les **tarifs** | rien à faire : le tableau se construit à partir des coiffures (prix « dès ») de l'admin |
 | Les liens du menu | `src/content/navigation.ts` |
@@ -57,7 +56,6 @@ Les fichiers marqués ✏️ dans leur première ligne sont faits pour être mod
 | Hero | `src/components/sections/hero/` | `src/content/hero.ts` |
 | Coiffures (galerie + filtres + détail) | `src/components/sections/Coiffures.tsx`, `GalerieCoiffures.tsx`, `src/components/cartes/CarteCoiffure.tsx` (carte), `DetailCoiffure.tsx` (panneau de détail) | `textesCoiffures` |
 | Nos prestations (3 grandes cartes) | `src/components/sections/Prestations.tsx`, `CartesPrestations.tsx` | `textesPrestations` |
-| Essayez une couleur | `src/components/sections/Couleurs.tsx`, `src/components/couleurs/` | `textesCouleurs` + `content/couleurs.ts` |
 | Avant / après | `src/components/sections/AvantApres.tsx`, `ComparateurAvantApres.tsx` | `textesAvantApres` + `content/avant-apres.ts` |
 | Tarifs | `src/components/sections/Tarifs.tsx` | `textesTarifs` |
 | Sur Instagram | `src/components/sections/Instagram.tsx` | `textesInstagram` |

@@ -4,11 +4,10 @@ import { textesBoutique } from "@/content/accueil";
 import { salon } from "@/content/salon";
 import { Section } from "@/components/ui/Section";
 import { CarteProduit } from "@/components/cartes/CarteProduit";
-import { Couleurs } from "@/components/sections/Couleurs";
 
 export const metadata: Metadata = {
   title: "Boutique : mèches et produits",
-  description: `Mèches pour tresses (essayez les couleurs en ligne), tissages et produits d'entretien disponibles chez ${salon.nom}, salon de tresses à ${salon.ville}.`,
+  description: `Mèches pour tresses, tissages et produits d'entretien disponibles chez ${salon.nom}, salon de tresses à ${salon.ville}.`,
   alternates: { canonical: "/boutique" },
 };
 
@@ -26,8 +25,6 @@ export default async function Boutique() {
         </ul>
       )}
     </Section>
-    {/* Le même sélecteur que sur l'accueil : essayer la couleur avant de commander */}
-    <Couleurs whatsapp={infos.whatsapp} ton="rose" />
     </>
   );
 }

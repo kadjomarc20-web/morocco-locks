@@ -8,7 +8,7 @@ un rose poudré en fond, une seule couleur forte : la framboise. Le motif « tre
 Deux modèles de salons envoyés comme inspiration (« LUXE », « Amorella ») : on a repris les **idées**, pas leurs designs.
 Grands titres hauts et serrés avec une 2e ligne rose, étiquettes en pastille ✦, cartes photo avec le mot en très grand,
 badge rond qui tourne, avant / après à glisser, bande Instagram, sections en **blocs de couleur** (crème → rose → espresso),
-tableau des prix, carte « Pas sûr(e) de quoi choisir ? ». Plus le sélecteur de couleur vu dans une vidéo de site de vernis.
+tableau des prix, carte « Pas sûr(e) de quoi choisir ? ».
 
 ## Couleurs (2 discrètes + 1 accent, 60 / 30 / 10, + l'espresso pour les blocs foncés)
 
@@ -50,7 +50,6 @@ Chargées par `next/font` : hébergées sur le site lui-même, pas d'appel à Go
 | Galerie | 2 cartes par ligne sur téléphone ; elles réapparaissent en cascade au changement de filtre. Toucher une carte ouvre le détail (panneau qui monte du bas, le geste « retour » le ferme) | `GalerieCoiffures.tsx`, `DetailCoiffure.tsx` |
 | Cartes | Zoom léger de la photo au survol | `CarteCoiffure.tsx` |
 | Badge du hero | Texte en cercle qui tourne lentement (plus vite au survol) | `BadgeTournant.tsx` + globals.css « BADGE » |
-| Couleurs | Les tresses changent de couleur en fondu, un reflet balaie la scène, le nom monte | `components/couleurs/` + globals.css « COULEURS » |
 | Avant / après | Barre à glisser (doigt, souris, flèches du clavier) | `ComparateurAvantApres.tsx` |
 
 Toutes les animations sont coupées si le téléphone demande de « réduire les animations ». Sans JavaScript, le hero devient une simple liste lisible.
