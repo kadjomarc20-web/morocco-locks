@@ -8,9 +8,9 @@ export const textesPrestations = {
   accent: "pour eux.",
   /** Les 3 grandes cartes photo. `filtre` = catégorie ouverte dans la galerie au toucher. */
   cartes: [
-    { mot: "Femmes", texte: "Box braids, knotless, nattes collées, fulani…", filtre: "femmes", image: "/images/coiffures/knotless.webp" },
-    { mot: "Hommes", texte: "Départ de locks, twists, nattes plaquées.", filtre: "hommes", image: "/images/coiffures/locks.webp" },
-    { mot: "Mèches", texte: "Tissages, crochet braids et mèches au salon.", filtre: "meches", image: "/images/coiffures/tissage.webp" },
+    { mot: "Femmes", texte: "Box braids, knotless, nattes collées, fulani…", filtre: "femmes", image: "/images/prestations/femmes.webp" },
+    { mot: "Hommes", texte: "Départ de locks, twists, nattes plaquées.", filtre: "hommes", image: "/images/prestations/hommes.webp" },
+    { mot: "Mèches", texte: "Tissages, crochet braids et mèches au salon.", filtre: "meches", image: "/images/prestations/meches.webp" },
   ],
 };
 
@@ -84,11 +84,11 @@ export const textesInstagram = {
   intro: "Les nouveautés du salon, chaque semaine.",
   bouton: "Suivre le salon",
   photos: [
-    { src: "/images/coiffures/box-braids.webp", alt: "Box braids longues", badge: "Tendance" },
-    { src: "/images/coiffures/fulani.webp", alt: "Fulani braids avec perles", badge: null },
-    { src: "/images/coiffures/twists.webp", alt: "Twists homme", badge: "Nouveau" },
-    { src: "/images/coiffures/nattes-collees.webp", alt: "Nattes collées en motifs", badge: null },
-    { src: "/images/coiffures/crochet.webp", alt: "Crochet braids volumineuses", badge: null },
+    { src: "/images/instagram/1.webp", alt: "Box braids longues", badge: "Tendance" },
+    { src: "/images/instagram/2.webp", alt: "Fulani braids avec perles", badge: null },
+    { src: "/images/instagram/3.webp", alt: "Twists homme", badge: "Nouveau" },
+    { src: "/images/instagram/4.webp", alt: "Nattes collées en motifs", badge: null },
+    { src: "/images/instagram/5.webp", alt: "Crochet braids volumineuses", badge: null },
   ],
 };
 

@@ -1,6 +1,6 @@
 // Génère les VISUELS PROVISOIRES (tresses stylisées aux couleurs du site) en attendant les vraies photos.
 // Usage : node scripts/generer-visuels-demo.mjs  — à ne relancer que pour refaire les visuels de démo.
-import { mkdirSync } from "node:fs";
+import { copyFileSync, mkdirSync } from "node:fs";
 import sharp from "sharp";
 
 const PALETTES = [
@@ -73,3 +73,16 @@ for (const [i, nom] of ["knotless", "locks", "fulani"].entries()) {
   await sharp(`public/images/coiffures/${nom}.webp`).greyscale().blur(6).modulate({ brightness: 1.05 }).webp({ quality: 75 }).toFile(`public/images/avant-apres/avant-${i + 1}.webp`);
 }
 console.log("avant-apres : 3 visuels");
+
+// Dossiers qui reprennent un visuel existant (à remplacer chacun par sa propre photo, voir docs/08-photos.md)
+const copies = {
+  "avant-apres/apres-1": "coiffures/knotless", "avant-apres/apres-2": "coiffures/locks", "avant-apres/apres-3": "coiffures/fulani",
+  "instagram/1": "coiffures/box-braids", "instagram/2": "coiffures/fulani", "instagram/3": "coiffures/twists", "instagram/4": "coiffures/nattes-collees", "instagram/5": "coiffures/crochet",
+  "prestations/femmes": "coiffures/knotless", "prestations/hommes": "coiffures/locks", "prestations/meches": "coiffures/tissage",
+  "tarifs/conseil": "coiffures/box-braids",
+};
+for (const [cible, source] of Object.entries(copies)) {
+  mkdirSync(`public/images/${cible.split("/")[0]}`, { recursive: true });
+  copyFileSync(`public/images/${source}.webp`, `public/images/${cible}.webp`);
+}
+console.log(`copies : ${Object.keys(copies).length} visuels`);

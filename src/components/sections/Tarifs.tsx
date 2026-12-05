@@ -42,7 +42,7 @@ export function Tarifs({ coiffures, whatsapp }: { coiffures: Coiffure[]; whatsap
         </div>
         <aside className="ton-espresso flex flex-col overflow-hidden rounded-[2rem] ombre-douce">
           <div className="relative aspect-[16/9] lg:aspect-auto lg:flex-1">
-            <Image src="/images/coiffures/box-braids.webp" alt="" fill sizes="(min-width: 1024px) 320px, 100vw" className="object-cover" />
+            <Image src="/images/tarifs/conseil.webp" alt="" fill sizes="(min-width: 1024px) 320px, 100vw" className="object-cover" />
           </div>
           <div className="p-6">
             <MessageCircleQuestion className="size-6 text-accent" aria-hidden />
