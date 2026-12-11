@@ -1,0 +1,424 @@
+@import "tailwindcss";
+
+/* ═════════════════════════════════════════════════════════════════
+   🎨 COULEURS DU SITE : on les change ICI, tout le site suit.
+   Règle « 2 discrètes + 1 accent » (60 / 30 / 10), voir docs/03-design.md.
+   Thème sombre : le bouton lune / soleil du menu, sinon le réglage du téléphone.
+   ═════════════════════════════════════════════════════════════════ */
+:root {
+  --fond: #fbf3ef;          /* crème, 60 % */
+  --fond-rose: #f2d3d6;     /* rose poudré, 30 % */
+  --fond-carte: #ffffff;    /* cartes, fenêtres */
+  --encre: #3b2621;         /* brun espresso : texte, titres */
+  --encre-douce: #6e5650;   /* texte secondaire */
+  --accent: #9e2a4b;        /* framboise, 10 % : boutons, liens, prix */
+  --accent-survol: #7f1f3b;
+  --sur-accent: #ffffff;    /* texte sur bouton */
+  --rose-titre: #b85c72;    /* 2e ligne rose des GRANDS titres uniquement (contraste 4:1) */
+  --espresso: #3b2621;      /* fond des blocs foncés */
+  --or: #b8893f;            /* filets, étoiles, étincelles (jamais de texte) */
+  --ligne: #ead5d3;
+  --ombre: 59 38 33;
+  color-scheme: light;
+}
+
+/* Thème sombre : choisi avec le bouton lune / soleil (data-theme, voir lib/scripts-tete.ts),
+   ou réglage du téléphone si JavaScript est coupé. */
+:root[data-theme="dark"] {
+  --fond: #1a1215;          /* prune nuit */
+  --fond-rose: #3a242c;     /* rose fumé */
+  --fond-carte: #2a1c21;
+  --encre: #f8ecef;
+  --encre-douce: #c9aeb6;
+  --accent: #f08ca8;        /* rose vif */
+  --accent-survol: #f6b3c5;
+  --sur-accent: #1a1215;
+  --rose-titre: #f2b5c2;
+  --espresso: #2e201c;
+  --or: #d9b677;
+  --ligne: #4a323a;
+  --ombre: 0 0 0;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --fond: #1a1215;
+    --fond-rose: #3a242c;
+    --fond-carte: #2a1c21;
+    --encre: #f8ecef;
+    --encre-douce: #c9aeb6;
+    --accent: #f08ca8;
+    --accent-survol: #f6b3c5;
+    --sur-accent: #1a1215;
+    --rose-titre: #f2b5c2;
+    --espresso: #2e201c;
+    --or: #d9b677;
+    --ligne: #4a323a;
+    --ombre: 0 0 0;
+    color-scheme: dark;
+  }
+}
+
+/* Bloc foncé (sections « espresso », pied de page) : les couleurs se réajustent à l'intérieur,
+   les composants n'ont rien à savoir. Clair : espresso ; sombre : espresso plus profond. */
+.ton-espresso {
+  --fond: var(--espresso);
+  --fond-carte: #4a332d;
+  --encre: #fbf3ef;
+  --encre-douce: #d9c3be;
+  --accent: #f2b5c2;
+  --accent-survol: #f8d0d8;
+  --sur-accent: #3b2621;
+  --rose-titre: #f2b5c2;
+  --ligne: #5a423b;
+  --ombre: 0 0 0;
+  background-color: var(--espresso);
+  color: var(--encre);
+}
+
+/* Les classes « dark: » de Tailwind suivent le même choix */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-fond: var(--fond);
+  --color-fond-rose: var(--fond-rose);
+  --color-fond-carte: var(--fond-carte);
+  --color-encre: var(--encre);
+  --color-encre-douce: var(--encre-douce);
+  --color-accent: var(--accent);
+  --color-accent-survol: var(--accent-survol);
+  --color-sur-accent: var(--sur-accent);
+  --color-or: var(--or);
+  --color-ligne: var(--ligne);
+  --color-rose-titre: var(--rose-titre);
+  --color-espresso: var(--espresso);
+  --font-titre: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+body {
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+::selection {
+  background: var(--fond-rose);
+  color: var(--encre);
+}
+
+/* Ombre douce teintée (jamais noire pure) */
+.ombre-douce {
+  box-shadow: 0 1px 2px rgb(var(--ombre) / 0.06), 0 18px 40px -18px rgb(var(--ombre) / 0.28);
+}
+
+/* Motif « tresse » très léger pour les fonds roses */
+.motif-tresse {
+  background-image: radial-gradient(circle at 1px 1px, rgb(var(--ombre) / 0.07) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   HERO plein écran « scroll story » (components/sections/hero/HeroStory.tsx)
+   Avec JavaScript : la scène reste collée sous le menu, la photo occupe tout,
+   le texte posé dessus change avec elle au scroll.
+   Sans JavaScript ou avec « réduire les animations » : une carte photo par chapitre.
+   ═════════════════════════════════════════════════════════════════ */
+.hero-scene {
+  background: #1a1215; /* prune nuit, sous les photos (même en thème clair) */
+}
+/* Voile sombre : garde le texte blanc lisible sur n'importe quelle photo */
+.hero-voile {
+  background:
+    linear-gradient(to top, rgb(26 18 21 / 0.88) 0%, rgb(26 18 21 / 0.35) 45%, rgb(26 18 21 / 0.55) 100%),
+    rgb(26 18 21 / 0.2);
+}
+@media (min-width: 1024px) {
+  .hero-voile {
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 55%, rgb(26 18 21 / 0.25), rgb(26 18 21 / 0.7)),
+      rgb(26 18 21 / 0.3);
+  }
+}
+
+/* --- Secours (sans JS / mouvement réduit) : cartes photo empilées ---
+   (alignement du texte : classes Tailwind du <li>, voir « placements » dans HeroStory.tsx) */
+.hero-photos,
+.story-progress {
+  display: none;
+}
+.story-texts {
+  display: grid;
+  gap: 1rem;
+}
+.hero-chapitre {
+  position: relative;
+  display: flex;
+  min-height: 70svh;
+  overflow: hidden;
+  border-radius: 2rem;
+  padding: 2rem 1.5rem;
+}
+.story-inline {
+  position: absolute;
+  inset: 0;
+}
+
+/* --- Mode « film » --- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .story-track {
+    height: calc(100svh - 4rem + (var(--n) - 1) * 80svh);
+  }
+  /* Collée sous la barre de menu (4rem) : rien n'est caché derrière, dès le chargement */
+  .js .story-sticky {
+    position: sticky;
+    top: 4rem;
+    height: calc(100svh - 4rem);
+  }
+  .js .hero-photos {
+    display: block;
+  }
+  .js .story-progress {
+    display: none;
+  }
+  .js .story-texts {
+    display: block;
+  }
+  .js .hero-chapitre {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    border-radius: 0;
+    padding: 0;
+    opacity: 0;
+  }
+  .js .story-img {
+    opacity: 0;
+  }
+  .js .hero-chapitre:first-child,
+  .js .story-img:first-child {
+    opacity: 1;
+  }
+  .js .story-inline {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .js .story-progress {
+      display: flex;
+    }
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   BOUTON MENU « tourbillon » (repris de la boulangerie, comme Zenab Glass,
+   Zenith Bridge et Chez Christy) : les 3 traits tournent de 720° et deviennent une croix.
+   ═════════════════════════════════════════════════════════════════ */
+@utility toggle-btn {
+  & > span {
+    background-color: transparent !important;
+    rotate: 720deg !important;
+
+    &::before {
+      translate: 0 0 !important;
+      rotate: 45deg !important;
+    }
+    &::after {
+      translate: 0 0 !important;
+      rotate: -45deg !important;
+    }
+  }
+}
+
+/* Le menu se déplie depuis le haut avec un léger rebond */
+@keyframes ouvrir-menu {
+  0% { transform: scaleY(0); }
+  80% { transform: scaleY(1.05); }
+  100% { transform: scaleY(1); }
+}
+@utility animate-ouvrir-menu {
+  animation: ouvrir-menu 0.3s ease-out forwards;
+  transform-origin: top;
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   BOUTON DU THÈME (components/layout/BoutonTheme.tsx) : lune ↔ soleil
+   Les deux icônes sont superposées ; celle qui part tourne et rétrécit, l'autre arrive.
+   ═════════════════════════════════════════════════════════════════ */
+.theme-icone {
+  grid-area: 1 / 1;
+  transition:
+    rotate 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease;
+}
+.theme-cachee {
+  opacity: 0;
+  rotate: -90deg;
+  scale: 0.4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-icone {
+    transition: none;
+  }
+}
+
+/* Changement de thème : le nouveau thème apparaît dans un cercle (voir lib/theme.ts) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   ÉCRAN DE CHARGEMENT (components/motion/EcranChargement.tsx)
+   0 → 0,55 s : la tresse se dessine · 0,15 s : le nom monte · 0,65 → 1,1 s : le rideau remonte.
+   ═════════════════════════════════════════════════════════════════ */
+.chargement {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background-color: var(--fond-rose);
+  animation: chargement-rideau 450ms cubic-bezier(0.76, 0, 0.24, 1) 650ms forwards;
+}
+.chargement-tresse path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: chargement-dessin 550ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.chargement-tresse path + path {
+  animation-delay: 80ms;
+}
+.chargement-perle {
+  opacity: 0;
+  animation: chargement-apparait 200ms ease-out 450ms forwards;
+}
+.chargement-nom {
+  opacity: 0;
+  animation: chargement-monte 450ms cubic-bezier(0.22, 1, 0.36, 1) 150ms forwards;
+}
+@keyframes chargement-dessin {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes chargement-apparait {
+  to { opacity: 1; }
+}
+@keyframes chargement-monte {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+/* Le rideau remonte en s'arrondissant par le bas, puis disparaît */
+@keyframes chargement-rideau {
+  from { translate: 0 0; border-radius: 0; }
+  to { translate: 0 -100%; border-radius: 0 0 50% 50% / 0 0 18vh 18vh; visibility: hidden; }
+}
+/* Déjà vu pendant la visite, ou animations réduites : jamais affiché */
+html[data-intro="vue"] .chargement {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chargement {
+    display: none;
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   APPARITIONS au scroll (components/motion/Reveal.tsx) et galerie
+   Sans bibliothèque : CSS + un IntersectionObserver. Contenu visible sans JS.
+   ═════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    translate: 0 24px;
+    transition:
+      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+      translate 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    translate: 0 0;
+  }
+  /* Galerie : les cartes réapparaissent en cascade à chaque changement de filtre */
+  .carte-galerie {
+    animation: carte-apparait 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 50ms);
+  }
+}
+@keyframes carte-apparait {
+  from { opacity: 0; translate: 0 16px; scale: 0.97; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+
+/* Détail d'une coiffure : monte du bas sur téléphone, apparaît en douceur sur grand écran */
+@media (prefers-reduced-motion: no-preference) {
+  .detail-coiffure[open] {
+    animation: detail-monte 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .detail-coiffure[open]::backdrop {
+    animation: detail-fond 300ms ease-out;
+  }
+  @media (min-width: 640px) {
+    .detail-coiffure[open] {
+      animation-name: detail-apparait;
+    }
+  }
+}
+@keyframes detail-monte {
+  from { translate: 0 100%; }
+  to { translate: 0 0; }
+}
+@keyframes detail-apparait {
+  from { opacity: 0; translate: 0 24px; scale: 0.97; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes detail-fond {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* BADGE rond qui tourne (hero) */
+@media (prefers-reduced-motion: no-preference) {
+  .badge-texte {
+    animation: badge-tourne 14s linear infinite;
+  }
+  .badge-tournant:hover .badge-texte {
+    animation-duration: 5s;
+  }
+}
+@keyframes badge-tourne {
+  to { rotate: 360deg; }
+}
+
+/* CARROUSEL qui défile tout seul (components/sections/CartesPrestations.tsx) :
+   barre de défilement cachée, bords fondus pour montrer que ça continue */
+.carrousel-auto {
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+.carrousel-auto::-webkit-scrollbar {
+  display: none;
+}
