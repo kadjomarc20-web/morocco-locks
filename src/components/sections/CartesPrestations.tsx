@@ -10,7 +10,7 @@ import { EVENEMENT_FILTRE } from "./GalerieCoiffures";
 type Carte = (typeof textesPrestations)["cartes"][number];
 
 /** 🎬 Vitesse du défilement : petit = plus lent (pixels par seconde) */
-const VITESSE = 28;
+const VITESSE = 18;
 const REPRISE_MS = 4000;
 
 const bouton = "grid size-11 cursor-pointer place-items-center rounded-full border border-ligne transition-colors hover:border-accent hover:text-accent";
