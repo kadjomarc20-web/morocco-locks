@@ -40,7 +40,7 @@ export const chapitresHero: ChapitreHero[] = [
     surtitre: "Pour eux",
     titre: "Locks, twists",
     accent: "& nattes homme.",
-    texte: "Départ de locks, entretien, twists ou nattes plaquées : un rendu net qui tient dans le temps.",
+    texte: "Locks, resserrage, barrel twist ou nattes collées : un rendu net qui tient dans le temps.",
     image: { src: "/images/hero/hommes.webp", alt: "Nattes plaquées pour homme" },
     placement: "bas-gauche",
   },

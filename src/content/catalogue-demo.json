@@ -44,13 +44,21 @@
       "image": "/images/coiffures/fulani.webp"
     },
     {
-      "nom": "Départ de locks",
+      "nom": "Locks",
       "categorie": "hommes",
-      "description": "Création de locks sur cheveux naturels.",
+      "description": "Création de locks. Le prix dépend de la longueur, du volume et de l'état des cheveux : à partir de 1 500 MAD pour des cheveux courts et peu volumineux.",
       "duree": "3 à 5 h",
-      "prix_min": 300,
+      "prix_min": 1500,
       "image": "/images/coiffures/locks.webp",
       "vedette": true
+    },
+    {
+      "nom": "Resserrage de locks",
+      "categorie": "hommes",
+      "description": "2 tons (seulement le dessus, côtés courts) : 300 MAD. Toute la tête : 400 MAD. Selon l'état des cheveux.",
+      "duree": null,
+      "prix_min": 300,
+      "image": "/images/coiffures/locks.webp"
     },
     {
       "nom": "Twists homme",
@@ -61,12 +69,20 @@
       "image": "/images/coiffures/twists.webp"
     },
     {
-      "nom": "Nattes plaquées homme",
+      "nom": "Nattes collées homme",
       "categorie": "hommes",
-      "description": "Lignes nettes, droites ou en motifs.",
+      "description": "Lignes droites à partir de 150 MAD, avec design (motifs) à partir de 200 MAD.",
       "duree": "1 à 2 h",
-      "prix_min": 100,
+      "prix_min": 150,
       "image": "/images/coiffures/nattes-homme.webp"
+    },
+    {
+      "nom": "Barrel twist",
+      "categorie": "hommes",
+      "description": "Grosses vanilles enroulées, sur locks ou cheveux naturels.",
+      "duree": null,
+      "prix_min": 250,
+      "image": "/images/coiffures/twists.webp"
     },
     {
       "nom": "Tissage",
