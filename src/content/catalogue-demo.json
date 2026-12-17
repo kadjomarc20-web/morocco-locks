@@ -71,9 +71,17 @@
     {
       "nom": "Nattes collées homme",
       "categorie": "hommes",
-      "description": "Lignes droites à partir de 150 MAD, avec design (motifs) à partir de 200 MAD.",
+      "description": "Nattes collées classiques, lignes droites.",
       "duree": "1 à 2 h",
       "prix_min": 150,
+      "image": "/images/coiffures/nattes-homme.webp"
+    },
+    {
+      "nom": "Nattes collées design",
+      "categorie": "hommes",
+      "description": "Avec motifs travaillés : courbes, zigzags, dessins plus complexes.",
+      "duree": null,
+      "prix_min": 200,
       "image": "/images/coiffures/nattes-homme.webp"
     },
     {
