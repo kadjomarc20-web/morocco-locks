@@ -1,6 +1,6 @@
 # Brancher Supabase (gratuit, tout se fait dans le navigateur)
 
-Sans Supabase, le site fonctionne déjà avec les données de démo ; seul l'admin est désactivé.
+Sans Supabase, le site fonctionne déjà avec les données de démo (`src/content/catalogue-demo.json`) ; l'admin est alors masqué : toutes les pages `/admin` répondent « page introuvable ».
 
 ## 1. Créer le projet
 https://supabase.com → **New project**, nom `morocco-locks`, région **Europe (Paris)**. Garde le mot de passe de la base en lieu sûr.

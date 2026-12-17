@@ -78,7 +78,7 @@ morocco-locks/
 2. `proxy.ts` crée la clé de sécurité (nonce) de la visite.
 3. `app/(site)/page.tsx` appelle `getDonneesSalon()` (`lib/donnees.ts`) :
    - Supabase branché → lecture des tables (gardée en cache 1 h) ;
-   - sinon → `content/catalogue-demo.json`.
+   - sinon → `content/catalogue-demo.json`, lu directement (sans cache, pour qu'une mise en ligne montre tout de suite le fichier modifié).
 4. Les sections affichent les données.
 5. Quand l'admin enregistre, l'action appelle `rafraichirSite()` : le cache est vidé et le site montre la nouvelle version tout de suite.
 

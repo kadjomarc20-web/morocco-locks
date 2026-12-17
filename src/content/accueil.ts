@@ -9,7 +9,7 @@ export const textesPrestations = {
   /** Les 3 grandes cartes photo. `filtre` = catégorie ouverte dans la galerie au toucher. */
   cartes: [
     { mot: "Femmes", texte: "Box braids, knotless, nattes collées, fulani…", filtre: "femmes", image: "/images/prestations/femmes.webp" },
-    { mot: "Hommes", texte: "Départ de locks, twists, nattes plaquées.", filtre: "hommes", image: "/images/prestations/hommes.webp" },
+    { mot: "Hommes", texte: "Locks, resserrage, barrel twist, nattes collées.", filtre: "hommes", image: "/images/prestations/hommes.webp" },
     { mot: "Mèches", texte: "Tissages, crochet braids et mèches au salon.", filtre: "meches", image: "/images/prestations/meches.webp" },
   ],
 };
@@ -43,7 +43,7 @@ export const textesTarifs = {
   surtitre: "Tarifs",
   titre: "Les prix,",
   accent: "clairement.",
-  intro: "Prix de départ : le prix final dépend de la longueur, de l'épaisseur et des mèches. Je vous le confirme avant de commencer.",
+  intro: "Prix de départ : le prix final dépend de la longueur, du volume, de l'état des cheveux et des mèches. Je vous le confirme avant de commencer.",
   /** Carte « Pas sûre ? » à côté du tableau */
   aide: { titre: "Pas sûr(e) de quoi choisir ?", texte: "Envoyez-moi une photo de vos cheveux et de votre modèle, je vous conseille.", bouton: "Me demander" },
 };
@@ -97,7 +97,7 @@ export const faq = {
   titre: "Vos",
   accent: "questions.",
   liste: [
-    { q: "Faut-il prendre rendez-vous ?", r: "C'est conseillé : une coiffure peut prendre plusieurs heures. Écrivez sur WhatsApp, je vous propose un créneau." },
+    { q: "Faut-il prendre rendez-vous ?", r: "Oui, le salon reçoit uniquement sur rendez-vous : une coiffure peut prendre plusieurs heures. Écrivez sur WhatsApp, je vous propose un créneau." },
     { q: "Vous coiffez aussi les hommes ?", r: "Oui : locks (départ et entretien), twists, nattes plaquées et autres coiffures pour hommes." },
     { q: "Je dois apporter mes mèches ?", r: "Comme vous voulez. Des mèches sont aussi vendues au salon : on choisit ensemble la longueur et la couleur." },
     { q: "Combien de temps ça prend ?", r: "Ça dépend du modèle : de 1 h pour des nattes simples à plusieurs heures pour des tresses longues et fines." },

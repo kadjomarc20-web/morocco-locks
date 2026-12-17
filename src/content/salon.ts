@@ -26,17 +26,17 @@ export const infosParDefaut = { ...demo.infos, annonce: null as string | null, a
 export const geo = { latitude: 34.0331, longitude: -5.0003 };
 
 /**
- * Horaires, heure de Fès. Jours : 0 = dimanche … 6 = samedi. [À compléter]
+ * Horaires, heure de Fès. Jours : 0 = dimanche … 6 = samedi. Fermé le lundi.
  * `null` = fermé. Utilisés pour le badge « Ouvert maintenant », le pied de page et Google.
  */
 export const horaires: Record<number, { ouverture: string; fermeture: string } | null> = {
-  0: null,
-  1: { ouverture: "09:00", fermeture: "20:00" },
-  2: { ouverture: "09:00", fermeture: "20:00" },
-  3: { ouverture: "09:00", fermeture: "20:00" },
-  4: { ouverture: "09:00", fermeture: "20:00" },
-  5: { ouverture: "09:00", fermeture: "20:00" },
-  6: { ouverture: "09:00", fermeture: "20:00" },
+  0: { ouverture: "10:30", fermeture: "21:00" },
+  1: null,
+  2: { ouverture: "10:30", fermeture: "21:00" },
+  3: { ouverture: "10:30", fermeture: "21:00" },
+  4: { ouverture: "10:30", fermeture: "21:00" },
+  5: { ouverture: "10:30", fermeture: "21:00" },
+  6: { ouverture: "10:30", fermeture: "21:00" },
 };
 
-export const noteHoraires = "Sur rendez-vous de préférence : les tresses prennent du temps, on le réserve pour vous.";
+export const noteHoraires = "Uniquement sur rendez-vous : les tresses prennent du temps, on le réserve pour vous.";

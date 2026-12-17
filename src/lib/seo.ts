@@ -20,7 +20,7 @@ export function jsonLdSalon({ infos, coiffures }: DonneesSalon) {
     url: siteUrl,
     image: `${siteUrl}/opengraph-image`,
     telephone: infos.telephone,
-    priceRange: "100 – 600 DH",
+    priceRange: "150 – 1500 DH",
     address: { "@type": "PostalAddress", streetAddress: infos.adresse ?? undefined, addressLocality: salon.ville, addressCountry: "MA" },
     geo: { "@type": "GeoCoordinates", ...geo },
     hasMap: infos.maps_url ?? undefined,
