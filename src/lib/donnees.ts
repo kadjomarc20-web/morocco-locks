@@ -25,10 +25,10 @@ async function lireDepuisSupabase(): Promise<DonneesSalon> {
 
 /**
  * Tout ce que le site public affiche (coiffures visibles, produits visibles, infos).
- * Mis en cache 1 h, et rafraîchi immédiatement quand l'admin enregistre quelque chose.
+ * Avec Supabase : mis en cache 1 h, et rafraîchi immédiatement quand l'admin enregistre quelque chose.
+ * Sans Supabase (démo) : pas de cache, sinon le cache garde l'ancien catalogue-demo.json
+ * d'une mise en ligne à l'autre (le fichier fait partie du code, il est déjà instantané).
  */
-export const getDonneesSalon = unstable_cache(
-  async (): Promise<DonneesSalon> => (isSupabaseConfigured ? lireDepuisSupabase() : getDonneesDemo()),
-  ["donnees-salon"],
-  { tags: [TAG_SALON], revalidate: 3600 },
-);
+export const getDonneesSalon: () => Promise<DonneesSalon> = isSupabaseConfigured
+  ? unstable_cache(lireDepuisSupabase, ["donnees-salon"], { tags: [TAG_SALON], revalidate: 3600 })
+  : async () => getDonneesDemo();

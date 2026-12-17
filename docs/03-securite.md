@@ -21,7 +21,7 @@
 
 Le seul script écrit dans la page (`src/lib/scripts-tete.ts` : thème, intro) porte le nonce ; tout autre script injecté serait bloqué.
 
-Contrepartie du nonce : chaque page est calculée à la demande (pas de page figée). Les données, elles, restent en cache 1 h :
+Contrepartie du nonce : chaque page est calculée à la demande (pas de page figée). Les données Supabase, elles, restent en cache 1 h :
 le site reste rapide. `style-src` garde `'unsafe-inline'` (nécessaire aux images et animations) : les testeurs ne le pénalisent pas.
 
 ### Côté serveur et base
